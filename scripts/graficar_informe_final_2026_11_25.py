@@ -288,17 +288,22 @@ def fig7_matrices_kappa_jaccard() -> None:
 
 
 def fig8_transportes_4_capas() -> None:
-    """Disponibilidad y paridad de filtrado entre UDP/53, TCP/53 (ambos a 2,5 s), DoH y DoT/853."""
+    """Disponibilidad y paridad de filtrado entre UDP/53, TCP/53 (ambos a 2,5 s), DoH y DoT/853,
+    incluyendo el resolutor nativo del ISP chileno (AS265675)."""
     ev = json.loads((EV_DIR / "transportes-udp-tcp-doh-dot-2026-11-25.json").read_text())
+    isp = json.loads((EV_DIR / "isp-nativo-chile-2026-12-09.json").read_text())
     order = [
         "cloudflare_standard", "cloudflare_family", "google_public",
         "quad9_unfiltered", "quad9_secure",
         "adguard_unfiltered", "adguard_family",
         "cleanbrowsing_family", "controld_family", "opendns_family",
         "mullvad_family", "dns4eu_child",
+        "isp_nativo_artec",
     ]
+    labels_ext = dict(LABELS_PROFILE)
+    labels_ext["isp_nativo_artec"] = "ISP nativo (AS265675)"
     transports = [
-        ("udp53", "UDP/53\n2,5 s · n=24"),
+        ("udp53", "UDP/53\n2,5 s · n=24*"),
         ("tcp53", "TCP/53\n2,5 s · n=96"),
         ("doh", "DoH\n443 · n=96"),
         ("dot853", "DoT\n853 · n=96"),
@@ -307,6 +312,20 @@ def fig8_transportes_4_capas() -> None:
     ann = [["" for _ in transports] for _ in order]
 
     for i, pid in enumerate(order):
+        if pid == "isp_nativo_artec":
+            p24 = isp["parity_24_domains"]
+            for j, (tkey, ikey) in enumerate([("udp53", "udp"), ("tcp53", "tcp"), ("doh", None), ("dot853", "dot")]):
+                if ikey is None:
+                    mat[i, j] = 100.0
+                    ann[i][j] = "HTTP 200\n(sonda)"
+                else:
+                    ok = p24[ikey]["ok"]
+                    tot = p24[ikey]["queries"]
+                    pct = ok / tot * 100.0
+                    mat[i, j] = pct
+                    ms = p24[ikey]["median_rtt_ms"]
+                    ann[i][j] = f"{pct:.0f} %\n({fmt_es(ms, 1)} ms)"
+            continue
         tmap = ev["availability_by_profile_transport"].get(pid, {})
         for j, (tkey, _) in enumerate(transports):
             if tkey not in tmap:
@@ -323,7 +342,7 @@ def fig8_transportes_4_capas() -> None:
                 else:
                     ann[i][j] = "0 %\n(sin resp.)"
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 4.2), gridspec_kw={"width_ratios": [1.45, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 4.55), gridspec_kw={"width_ratios": [1.45, 1.0]})
 
     # Panel A: Availability matrix with clean discrete-feeling colormap
     disp = np.where(mat < 0, np.nan, mat)
@@ -340,14 +359,14 @@ def fig8_transportes_4_capas() -> None:
                 tc = "white"
             else:
                 tc = "#111111"
-            ax1.text(j, i, txt, ha="center", va="center", fontsize=7.0,
+            ax1.text(j, i, txt, ha="center", va="center", fontsize=6.9,
                      fontweight="bold" if (not np.isnan(val) and val >= 0) else "normal", color=tc)
 
     ax1.set_title("A. Disponibilidad y mediana RTT por transporte", pad=6)
     ax1.set_xticks(range(len(transports)))
     ax1.set_xticklabels([t[1] for t in transports], fontsize=7.3)
     ax1.set_yticks(range(len(order)))
-    ax1.set_yticklabels([LABELS_PROFILE[p] for p in order], fontsize=7.8)
+    ax1.set_yticklabels([labels_ext[p] for p in order], fontsize=7.7)
     ax1.set_xticks(np.arange(-0.5, len(transports), 1), minor=True)
     ax1.set_yticks(np.arange(-0.5, len(order), 1), minor=True)
     ax1.grid(which="minor", color="white", linewidth=1.2)
@@ -357,15 +376,23 @@ def fig8_transportes_4_capas() -> None:
 
     # Panel B: Cross-transport blocking/response parity bar chart
     pair_items = [
-        ("udp53_vs_tcp53", "UDP/53 frente a TCP/53\n(3 perfiles sin filtro parental)"),
-        ("tcp53_vs_doh", "TCP/53 frente a DoH\n(10 perfiles)"),
-        ("tcp53_vs_dot853", "TCP/53 frente a DoT/853\n(10 perfiles)"),
-        ("doh_vs_dot853", "DoH frente a DoT/853\n(12 perfiles)"),
+        ("udp53_vs_tcp53", "UDP/53 frente a TCP/53\n(3 perfiles PDNS sin filtro)"),
+        ("tcp53_vs_doh", "TCP/53 frente a DoH\n(10 perfiles PDNS)"),
+        ("tcp53_vs_dot853", "TCP/53 frente a DoT/853\n(10 perfiles PDNS)"),
+        ("doh_vs_dot853", "DoH frente a DoT/853\n(12 perfiles PDNS)"),
+        ("isp_udp_tcp_dot", "ISP nativo: UDP/TCP/DoT\n(AS265675, sin filtro)"),
     ]
     yp = np.arange(len(pair_items))
     vals = []
     labs = []
     for pk, plab in pair_items:
+        if pk == "isp_udp_tcp_dot":
+            m_i = isp["parity_exact"]["udp_vs_dot"]["matched"]
+            c_i = isp["parity_exact"]["udp_vs_dot"]["compared"]
+            pct = m_i / c_i * 100.0
+            vals.append(pct)
+            labs.append(f"{m_i}/{c_i} ({fmt_es(pct, 1)} %)")
+            continue
         pv = ev["transport_parity"][pk]
         pct = pv["matched"] / pv["compared"] * 100.0 if pv["compared"] else 0.0
         vals.append(pct)
@@ -376,9 +403,9 @@ def fig8_transportes_4_capas() -> None:
     bars = ax2.barh(yp, vals, height=0.52, color=C_OK, alpha=0.88)
     for rect, ltxt in zip(bars, labs):
         ax2.text(50, rect.get_y() + rect.get_height() / 2, ltxt,
-                 ha="center", va="center", fontsize=8.0, fontweight="bold", color="white")
+                 ha="center", va="center", fontsize=7.9, fontweight="bold", color="white")
     ax2.set_yticks(yp)
-    ax2.set_yticklabels([p[1] for p in pair_items], fontsize=8.0)
+    ax2.set_yticklabels([p[1] for p in pair_items], fontsize=7.8)
     ax2.set_xlim(0, 108)
     ax2.set_xticks([0, 25, 50, 75, 100])
     ax2.set_xlabel("Paridad exacta de clasificación (%)")
@@ -444,16 +471,18 @@ def fig9_vpn_proxy_laboratorio() -> None:
 
 
 def fig10_vpn_proxies_externos() -> None:
-    """Figura normalizada a 100 % (con conteo y porcentaje) de túneles VPN externos (WARP, AdGuard VPN, RiseupVPN)."""
+    """Comparación homogénea sobre los mismos 15 dominios comunes (n=30 consultas en A)
+    de los tres túneles VPN externos (WARP, AdGuard VPN y RiseupVPN)."""
     fig, ax1 = plt.subplots(figsize=(8.4, 3.45))
+    # Subconjunto estrictamente común de 15 dominios (4 adultos, 4 apuestas, 3 armas, 4 educativos; 2 rondas = 30 consultas A)
     rows_a = [
-        ("WARP · túnel sin filtro (15 dom., n=30)", 0, 30, 0),
-        ("WARP · túnel familiar (15 dom., n=30)", 8, 22, 0),
-        ("AdGuard VPN · túnel sin filtro (21 dom., n=42)", 0, 41, 1),
-        ("AdGuard VPN · túnel familiar (21 dom., n=42)", 8, 34, 0),
-        ("RiseupVPN · DNS interno UDP (21 dom., n=42)", 0, 42, 0),
-        ("RiseupVPN · DNS4EU Sin filtro DoH (21 dom., n=42)", 0, 42, 0),
-        ("RiseupVPN · DNS4EU Infantil DoH (21 dom., n=42)", 34, 8, 0),
+        ("WARP · túnel sin filtro", 0, 30, 0),
+        ("WARP · túnel familiar", 8, 22, 0),
+        ("AdGuard VPN · túnel sin filtro", 0, 29, 1),
+        ("AdGuard VPN · túnel familiar", 8, 22, 0),
+        ("RiseupVPN · DNS interno UDP", 0, 30, 0),
+        ("RiseupVPN · DNS4EU Sin filtro DoH", 0, 30, 0),
+        ("RiseupVPN · DNS4EU Infantil DoH", 22, 8, 0),
     ]
     y1 = np.arange(len(rows_a))
     blk = np.array([r[1] for r in rows_a], dtype=float)
@@ -466,7 +495,7 @@ def fig10_vpn_proxies_externos() -> None:
 
     ax1.barh(y1, blk_p, height=0.62, color=C_BLOCK, label="Bloqueo señalizado (adulto / política DNS4EU)")
     ax1.barh(y1, alw_p, left=blk_p, height=0.62, color=C_ALLOW, label="Resolución observada (permitido o sin filtro)")
-    ax1.barh(y1, err_p, left=blk_p + alw_p, height=0.62, color=C_ERR, label="Error de red (espera agotada)")
+    ax1.barh(y1, err_p, left=blk_p + alw_p, height=0.62, color=C_ERR, label="Error de red (1 espera agotada en armas)")
 
     for i in range(len(rows_a)):
         if blk[i] > 0:
@@ -480,9 +509,9 @@ def fig10_vpn_proxies_externos() -> None:
                      ha="left", va="center", color=C_ERR, fontweight="bold", fontsize=7.5)
 
     ax1.set_yticks(y1)
-    ax1.set_yticklabels([r[0] for r in rows_a], fontsize=8.1)
-    ax1.set_xlabel("Proporción de consultas DNS en registro A (%, 2 rondas por dominio; excluye controles técnicos)")
-    ax1.set_xlim(0, 114)
+    ax1.set_yticklabels([r[0] for r in rows_a], fontsize=8.2)
+    ax1.set_xlabel("Proporción de consultas DNS en registro A (%, 15 dominios comunes × 2 rondas, n = 30 por condición)")
+    ax1.set_xlim(0, 115)
     ax1.set_xticks([0, 20, 40, 60, 80, 100])
     ax1.grid(axis="x", linestyle=":", alpha=0.5)
     ax1.invert_yaxis()
@@ -542,6 +571,96 @@ def fig11_ooni_chile() -> None:
     plt.close(fig)
 
 
+def fig12_indice_confiabilidad_bandas() -> None:
+    """Ranking por Índice Compuesto de Confiabilidad Parental (0-100, bandas A-D)
+    para PDNS + ISP nativo chileno (Panel A) y VPN/proxies en 15 dominios comunes (Panel B)."""
+    ev = json.loads((EV_DIR / "metricas-confiabilidad-2026-12-09.json").read_text())
+    pdns = ev["pdns_ranking"]
+    inter = ev["intermediaries_15_common_ranking"]
+
+    band_colors = {
+        "A": "#1B9E77",
+        "B": "#2B6CB0",
+        "C": "#D95F02",
+        "D": "#C53030",
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.35), gridspec_kw={"width_ratios": [1.18, 1.0]})
+
+    def shade_bands(ax):
+        ax.axvspan(0, 40, color="#FEE2E2", alpha=0.45, zorder=0)
+        ax.axvspan(40, 60, color="#FFEDD5", alpha=0.45, zorder=0)
+        ax.axvspan(60, 80, color="#DBEAFE", alpha=0.45, zorder=0)
+        ax.axvspan(80, 100, color="#D1FAE5", alpha=0.50, zorder=0)
+        for bx in (40, 60, 80):
+            ax.axvline(bx, color="#888888", linestyle="--", linewidth=0.7, alpha=0.7, zorder=1)
+        ax.text(20, -0.78, "Banda D\n(crítico)", ha="center", va="bottom", fontsize=6.6, color="#991B1B", fontweight="bold")
+        ax.text(50, -0.78, "Banda C\n(alto)", ha="center", va="bottom", fontsize=6.6, color="#9A3412", fontweight="bold")
+        ax.text(70, -0.78, "Banda B\n(mod.)", ha="center", va="bottom", fontsize=6.6, color="#1E40AF", fontweight="bold")
+        ax.text(90, -0.78, "Banda A\n(bajo)", ha="center", va="bottom", fontsize=6.6, color="#065F46", fontweight="bold")
+
+    # Panel A: PDNS + ISP Nativo
+    shade_bands(ax1)
+    y1 = np.arange(len(pdns))
+    g_vals = [x["global"]["trust_index"] for x in pdns]
+    g_bands = [x["global"]["band"] for x in pdns]
+    a_vals = [x["adult_only"]["trust_index"] for x in pdns]
+    cols1 = [band_colors[b] for b in g_bands]
+
+    ax1.barh(y1, g_vals, height=0.58, color=cols1, alpha=0.88, zorder=2)
+    ax1.scatter(a_vals, y1, marker="D", s=34, color="#111111", facecolor="white", linewidth=1.4, zorder=4, label="Solo contenido adulto (rombo)")
+    for i, (gv, gb, av) in enumerate(zip(g_vals, g_bands, a_vals)):
+        pad_r = 4.2 if abs(av - gv) < 5.0 else 1.8
+        ax1.text(gv - pad_r, y1[i], f"{fmt_es(gv, 1)} ({gb})",
+                 ha="right", va="center", color="white", fontweight="bold", fontsize=7.0, zorder=3)
+        if abs(av - gv) >= 5.0:
+            ax1.plot([gv, av], [y1[i], y1[i]], color="#333333", linewidth=0.9, linestyle=":", zorder=2)
+
+    ax1.set_yticks(y1)
+    ax1.set_yticklabels([x["label"] for x in pdns], fontsize=7.6)
+    ax1.set_xlim(0, 106)
+    ax1.set_ylim(len(pdns) - 0.35, -1.55)
+    ax1.set_xticks([0, 20, 40, 60, 80, 100])
+    ax1.set_xlabel("Índice de Confiabilidad Parental (0–100; bandas A–D)")
+    ax1.set_title("A. Servicios PDNS públicos e ISP nativo chileno", pad=10, fontsize=9.0)
+
+    # Panel B: VPN & Proxies (15 common domains)
+    shade_bands(ax2)
+    y2 = np.arange(len(inter))
+    g2 = [x["global"]["trust_index"] for x in inter]
+    b2 = [x["global"]["band"] for x in inter]
+    a2 = [x["adult_only"]["trust_index"] for x in inter]
+    cols2 = [band_colors[b] for b in b2]
+
+    ax2.barh(y2, g2, height=0.52, color=cols2, alpha=0.88, zorder=2)
+    ax2.scatter(a2, y2, marker="D", s=34, color="#111111", facecolor="white", linewidth=1.4, zorder=4)
+    for i, (gv, gb, av) in enumerate(zip(g2, b2, a2)):
+        pad_r = 4.2 if abs(av - gv) < 5.0 else 1.8
+        ax2.text(gv - pad_r, y2[i], f"{fmt_es(gv, 1)} ({gb})",
+                 ha="right", va="center", color="white", fontweight="bold", fontsize=7.1, zorder=3)
+        if abs(av - gv) >= 5.0:
+            ax2.plot([gv, av], [y2[i], y2[i]], color="#333333", linewidth=0.9, linestyle=":", zorder=2)
+
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels([x["label"] for x in inter], fontsize=7.6)
+    ax2.set_xlim(0, 106)
+    ax2.set_ylim(len(inter) - 0.35, -1.30)
+    ax2.set_xticks([0, 20, 40, 60, 80, 100])
+    ax2.set_xlabel("Índice de Confiabilidad Parental (0–100; 15 dom. comunes)")
+    ax2.set_title("B. Túneles VPN y proxies SOCKS5 externos", pad=10, fontsize=9.0)
+
+    from matplotlib.patches import Patch
+    legend_handles = [
+        Patch(facecolor="#4A5568", alpha=0.88, label="Barras: Global multipolítica (3 categorías, color por banda A–D)"),
+        plt.Line2D([0], [0], marker="D", color="w", markerfacecolor="white", markeredgecolor="#111111",
+                   markeredgewidth=1.4, markersize=6, label="Rombo: Evaluación solo contenido adulto"),
+    ]
+    fig.legend(handles=legend_handles, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.54, -0.05), fontsize=7.8)
+    fig.tight_layout(rect=[0, 0.04, 1, 1])
+    fig.savefig(FIG_DIR / "fig12_indice_confiabilidad_bandas.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig4_tcp_reclasificado()
@@ -552,7 +671,8 @@ def main() -> None:
     fig9_vpn_proxy_laboratorio()
     fig10_vpn_proxies_externos()
     fig11_ooni_chile()
-    print("ALL 8 UNIFIED FIGURES GENERATED SUCCESSFULLY!")
+    fig12_indice_confiabilidad_bandas()
+    print("ALL 9 UNIFIED FIGURES GENERATED SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

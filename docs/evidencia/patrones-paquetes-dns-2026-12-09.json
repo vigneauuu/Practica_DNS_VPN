@@ -1,0 +1,382 @@
+{
+  "fecha_utc": "2026-12-09T23:07:17.786941+00:00",
+  "pcap_udp_selective_loss": "docs/evidencia/pcaps/udp53_perdida_selectiva_y_tcp53_2026_12_09.pcapng",
+  "pcap_udp_size_bytes": 2156,
+  "pcap_patterns": "docs/evidencia/pcaps/patrones_bloqueo_pdns_2026_12_09.pcapng",
+  "pcap_patterns_size_bytes": 48872,
+  "udp_selective_loss_queries": {
+    "udp_1_1_1_1_pornhub": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "66.254.114.41"
+      ],
+      "cnames": [],
+      "min_ttl": 13847,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 5.4,
+      "error": null,
+      "wire_len": 56
+    },
+    "udp_isp_juegalo": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "104.21.6.117",
+        "172.67.134.209"
+      ],
+      "cnames": [],
+      "min_ttl": 172,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 3.62,
+      "error": null,
+      "wire_len": 72
+    },
+    "udp_1_1_1_3_pornhub": {
+      "ok": false,
+      "rcode": null,
+      "answers": [],
+      "cnames": [],
+      "min_ttl": null,
+      "flags": {},
+      "ede": [],
+      "rtt_ms": 2502.86,
+      "error": "Timeout: The DNS operation timed out.",
+      "wire_len": 0
+    },
+    "tcp_1_1_1_3_pornhub": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "0.0.0.0"
+      ],
+      "cnames": [],
+      "min_ttl": 60,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [
+        {
+          "code": 17,
+          "text": ""
+        }
+      ],
+      "rtt_ms": 10.92,
+      "error": null,
+      "wire_len": 62
+    }
+  },
+  "udp_selective_loss_tshark_dns": [
+    "0.000000000\t192.168.100.67\t1.1.1.1\t17\tFalse\tpornhub.com\t\t\tStandard query 0x234c A pornhub.com OPT",
+    "0.003775285\t1.1.1.1\t192.168.100.67\t17\tTrue\tpornhub.com\t0\t66.254.114.41\tStandard query response 0x234c A pornhub.com A 66.254.114.41 OPT",
+    "0.005579220\t192.168.100.67\t143.255.106.238\t17\tFalse\tjuegalo.com\t\t\tStandard query 0x02d1 A juegalo.com OPT",
+    "0.008643334\t143.255.106.238\t192.168.100.67\t17\tTrue\tjuegalo.com\t0\t104.21.6.117,172.67.134.209\tStandard query response 0x02d1 A juegalo.com A 104.21.6.117 A 172.67.134.209 OPT",
+    "0.009510116\t192.168.100.67\t1.1.1.3\t17\tFalse\tpornhub.com\t\t\tStandard query 0xd7a0 A pornhub.com OPT",
+    "10.518149263\t192.168.100.67\t1.1.1.3\t6\tFalse\tpornhub.com\t\t\tStandard query 0x23ae A pornhub.com OPT",
+    "10.522753549\t1.1.1.3\t192.168.100.67\t6\tTrue\tpornhub.com\t0\t0.0.0.0\tStandard query response 0x23ae A pornhub.com A 0.0.0.0 OPT"
+  ],
+  "patterns_queries": {
+    "normal_cf_std_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "66.254.114.41"
+      ],
+      "cnames": [],
+      "min_ttl": 14400,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 10.0,
+      "error": null,
+      "wire_len": 56
+    },
+    "cf_fam_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "0.0.0.0"
+      ],
+      "cnames": [],
+      "min_ttl": 60,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [
+        {
+          "code": 17,
+          "text": ""
+        }
+      ],
+      "rtt_ms": 8.44,
+      "error": null,
+      "wire_len": 62
+    },
+    "cf_fam_AAAA": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "::"
+      ],
+      "cnames": [],
+      "min_ttl": 60,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [
+        {
+          "code": 17,
+          "text": ""
+        }
+      ],
+      "rtt_ms": 8.93,
+      "error": null,
+      "wire_len": 74
+    },
+    "adguard_fam_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "94.140.14.35"
+      ],
+      "cnames": [],
+      "min_ttl": 3600,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 129.2,
+      "error": null,
+      "wire_len": 56
+    },
+    "adguard_fam_AAAA": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [],
+      "cnames": [],
+      "min_ttl": null,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [
+        {
+          "code": 17,
+          "text": ""
+        }
+      ],
+      "rtt_ms": 102.69,
+      "error": null,
+      "wire_len": 127
+    },
+    "cleanbrowsing_fam_A": {
+      "ok": true,
+      "rcode": "NXDOMAIN",
+      "answers": [],
+      "cnames": [],
+      "min_ttl": null,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 101.69,
+      "error": null,
+      "wire_len": 114
+    },
+    "controld_fam_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "0.0.0.0"
+      ],
+      "cnames": [],
+      "min_ttl": 60,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 7.41,
+      "error": null,
+      "wire_len": 56
+    },
+    "controld_fam_AAAA": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "::"
+      ],
+      "cnames": [],
+      "min_ttl": 60,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 7.6,
+      "error": null,
+      "wire_len": 68
+    },
+    "opendns_fs_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "146.112.61.106"
+      ],
+      "cnames": [],
+      "min_ttl": 0,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 102.57,
+      "error": null,
+      "wire_len": 56
+    },
+    "opendns_fs_AAAA": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "::ffff:146.112.61.106"
+      ],
+      "cnames": [],
+      "min_ttl": 0,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 102.26,
+      "error": null,
+      "wire_len": 68
+    },
+    "mullvad_fam_dot_A": {
+      "ok": true,
+      "rcode": "NXDOMAIN",
+      "answers": [],
+      "cnames": [],
+      "min_ttl": null,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 513.49,
+      "error": null,
+      "wire_len": 133
+    },
+    "dns4eu_child_dot_A": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "51.15.69.11"
+      ],
+      "cnames": [],
+      "min_ttl": 1,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 872.47,
+      "error": null,
+      "wire_len": 45
+    },
+    "dns4eu_child_dot_AAAA": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "2001:bc8:1640:3ffd:dc00:ff:fe4a:3ec9"
+      ],
+      "cnames": [],
+      "min_ttl": 1,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 892.68,
+      "error": null,
+      "wire_len": 57
+    },
+    "isp_nativo_dot_juegalo": {
+      "ok": true,
+      "rcode": "NOERROR",
+      "answers": [
+        "172.67.134.209",
+        "104.21.6.117"
+      ],
+      "cnames": [],
+      "min_ttl": 156,
+      "flags": {
+        "AD": false,
+        "TC": false,
+        "RA": true
+      },
+      "ede": [],
+      "rtt_ms": 25.06,
+      "error": null,
+      "wire_len": 72
+    }
+  },
+  "patterns_tshark_dns": [
+    "0.003704723\t192.168.100.67\t1.1.1.1\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0xe52f A pornhub.com OPT",
+    "0.009251393\t1.1.1.1\t192.168.100.67\tTrue\tpornhub.com\t1\t0\t66.254.114.41\t\tStandard query response 0xe52f A pornhub.com A 66.254.114.41 OPT",
+    "0.013095576\t192.168.100.67\t1.1.1.3\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0xc857 A pornhub.com OPT",
+    "0.018237469\t1.1.1.3\t192.168.100.67\tTrue\tpornhub.com\t1\t0\t0.0.0.0\t\tStandard query response 0xc857 A pornhub.com A 0.0.0.0 OPT",
+    "0.022600573\t192.168.100.67\t1.1.1.3\tFalse\tpornhub.com\t28\t\t\t\tStandard query 0x9cd2 AAAA pornhub.com OPT",
+    "0.026808327\t1.1.1.3\t192.168.100.67\tTrue\tpornhub.com\t28\t0\t\t::\tStandard query response 0x9cd2 AAAA pornhub.com AAAA :: OPT",
+    "0.078372420\t192.168.100.67\t94.140.14.15\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0x94c5 A pornhub.com OPT",
+    "0.156617500\t94.140.14.15\t192.168.100.67\tTrue\tpornhub.com\t1\t0\t94.140.14.35\t\tStandard query response 0x94c5 A pornhub.com A 94.140.14.35 OPT",
+    "0.208049025\t192.168.100.67\t94.140.14.15\tFalse\tpornhub.com\t28\t\t\t\tStandard query 0x3429 AAAA pornhub.com OPT",
+    "0.259344835\t94.140.14.15\t192.168.100.67\tTrue\tpornhub.com\t28\t0\t\t\tStandard query response 0x3429 AAAA pornhub.com SOA fake-for-negative-caching.adguard.com OPT",
+    "0.311010638\t192.168.100.67\t185.228.168.168\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0xafdf A pornhub.com OPT",
+    "0.361435538\t185.228.168.168\t192.168.100.67\tTrue\tpornhub.com\t1\t3\t\t\tStandard query response 0xafdf No such name A pornhub.com SOA cleanbrowsing.rpz.noc.org OPT",
+    "0.365907256\t192.168.100.67\t76.76.2.4\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0xbcd4 A pornhub.com OPT",
+    "0.369588385\t76.76.2.4\t192.168.100.67\tTrue\tpornhub.com\t1\t0\t0.0.0.0\t\tStandard query response 0xbcd4 A pornhub.com A 0.0.0.0 OPT",
+    "0.373596636\t192.168.100.67\t76.76.2.4\tFalse\tpornhub.com\t28\t\t\t\tStandard query 0x7533 AAAA pornhub.com OPT",
+    "0.377262536\t76.76.2.4\t192.168.100.67\tTrue\tpornhub.com\t28\t0\t\t::\tStandard query response 0x7533 AAAA pornhub.com AAAA :: OPT",
+    "0.428886430\t192.168.100.67\t208.67.222.123\tFalse\tpornhub.com\t1\t\t\t\tStandard query 0x4f45 A pornhub.com OPT",
+    "0.480070100\t208.67.222.123\t192.168.100.67\tTrue\tpornhub.com\t1\t0\t146.112.61.106\t\tStandard query response 0x4f45 A pornhub.com A 146.112.61.106 OPT",
+    "0.531531731\t192.168.100.67\t208.67.222.123\tFalse\tpornhub.com\t28\t\t\t\tStandard query 0xa800 AAAA pornhub.com OPT",
+    "0.582316115\t208.67.222.123\t192.168.100.67\tTrue\tpornhub.com\t28\t0\t\t::ffff:146.112.61.106\tStandard query response 0xa800 AAAA pornhub.com AAAA ::ffff:146.112.61.106 OPT"
+  ],
+  "patterns_tshark_dot_sni": [
+    "194.242.2.6\t853\tfamily.dns.mullvad.net",
+    "86.54.11.12\t853\tchild.joindns4.eu",
+    "86.54.11.12\t853\tchild.joindns4.eu",
+    "143.255.106.238\t853\tresolver.artectelecom.net"
+  ]
+}

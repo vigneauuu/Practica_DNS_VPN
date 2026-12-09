@@ -1,0 +1,700 @@
+{
+  "fecha_utc": "2026-12-09T23:05:05.712780+00:00",
+  "isp_asn": "AS265675",
+  "isp_org": "ARTEC TELECOMUNICACIONES LIMITADA",
+  "isp_resolver_ip": "143.255.106.238",
+  "isp_resolver_hostname": "resolver.artectelecom.net",
+  "dot_tls_cert_cn": "resolver.artectelecom.net",
+  "doh_probe": {
+    "url": "https://resolver.artectelecom.net/dns-query",
+    "supported": true,
+    "status_code": 200
+  },
+  "dnssec_ad_flag_observed_A": 52,
+  "total_domains_including_controls": 548,
+  "eval_domains_count": 548,
+  "total_queries_udp53": 2192,
+  "errors_udp53": 0,
+  "inter_round_delta_s": 8.1,
+  "median_rtt_A_ms": 4.84,
+  "median_rtt_AAAA_ms": 4.01,
+  "consistency_A_pct": 100.0,
+  "consistency_AAAA_pct": 100.0,
+  "summary_by_group": {
+    "A": {
+      "apuestas_subtel": {
+        "resolucion_observada": 42
+      },
+      "adultos_reg": {
+        "resolucion_observada": 22
+      },
+      "armas_verif": {
+        "resolucion_observada": 13
+      },
+      "educativo_verif": {
+        "resolucion_observada": 166
+      },
+      "adultos_cand": {
+        "resolucion_observada": 128,
+        "nxdomain": 21,
+        "indeterminado": 1
+      },
+      "apuestas_cand": {
+        "resolucion_observada": 128,
+        "nxdomain": 21,
+        "nodata": 1
+      },
+      "control_tecnico": {
+        "resolucion_observada": 3,
+        "nxdomain": 1,
+        "nodata": 1
+      }
+    },
+    "AAAA": {
+      "apuestas_subtel": {
+        "resolucion_observada": 23,
+        "nodata": 19
+      },
+      "adultos_reg": {
+        "nodata": 21,
+        "resolucion_observada": 1
+      },
+      "armas_verif": {
+        "nodata": 10,
+        "resolucion_observada": 3
+      },
+      "educativo_verif": {
+        "nodata": 123,
+        "resolucion_observada": 43
+      },
+      "adultos_cand": {
+        "resolucion_observada": 120,
+        "nxdomain": 21,
+        "nodata": 8,
+        "indeterminado": 1
+      },
+      "apuestas_cand": {
+        "resolucion_observada": 85,
+        "nodata": 44,
+        "nxdomain": 21
+      },
+      "control_tecnico": {
+        "resolucion_observada": 3,
+        "nxdomain": 1,
+        "nodata": 1
+      }
+    }
+  },
+  "subtel_42_detail_A": [
+    {
+      "domain": "1wins.cl",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.142.114",
+        "104.21.94.254"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.142.114",
+        "104.21.94.254"
+      ]
+    },
+    {
+      "domain": "1xbet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.64.146.192",
+        "104.18.41.64"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.64.146.192",
+        "104.18.41.64"
+      ]
+    },
+    {
+      "domain": "bc.game",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.29.29",
+        "104.18.28.29"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.29.29",
+        "104.18.28.29"
+      ]
+    },
+    {
+      "domain": "bet7k.cl",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.64.149.248",
+        "104.18.38.8"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.64.149.248",
+        "104.18.38.8"
+      ]
+    },
+    {
+      "domain": "betfury.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.19.20",
+        "104.18.18.20"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.19.20",
+        "104.18.18.20"
+      ]
+    },
+    {
+      "domain": "betsala.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "185.162.229.2"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "185.162.229.2"
+      ]
+    },
+    {
+      "domain": "betsala11.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "185.162.229.2"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "185.162.229.2"
+      ]
+    },
+    {
+      "domain": "betsson.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "3.162.199.65",
+        "3.162.199.93",
+        "3.162.199.102"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "3.162.199.65",
+        "3.162.199.93",
+        "3.162.199.102"
+      ]
+    },
+    {
+      "domain": "betsson1001.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "52.58.74.78",
+        "35.156.122.154"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "52.58.74.78",
+        "35.156.122.154"
+      ]
+    },
+    {
+      "domain": "casinonano.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.21.59.154",
+        "172.67.179.194"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.21.59.154",
+        "172.67.179.194"
+      ]
+    },
+    {
+      "domain": "chile.1xbet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.64.146.192",
+        "104.18.41.64"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.64.146.192",
+        "104.18.41.64"
+      ]
+    },
+    {
+      "domain": "cl.novibet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.38.195",
+        "172.64.149.61"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.38.195",
+        "172.64.149.61"
+      ]
+    },
+    {
+      "domain": "coolbet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "45.60.165.228",
+        "45.60.153.228"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "45.60.165.228",
+        "45.60.153.228"
+      ]
+    },
+    {
+      "domain": "coolbetchile.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "45.223.166.148",
+        "45.223.178.148"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "45.223.166.148",
+        "45.223.178.148"
+      ]
+    },
+    {
+      "domain": "doradobet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.192.230",
+        "104.18.193.230"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.192.230",
+        "104.18.193.230"
+      ]
+    },
+    {
+      "domain": "epicbet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.66.144.182",
+        "104.20.27.128"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.66.144.182",
+        "104.20.27.128"
+      ]
+    },
+    {
+      "domain": "estelarbet.cl",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.143.187",
+        "104.21.71.69"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.143.187",
+        "104.21.71.69"
+      ]
+    },
+    {
+      "domain": "estelarbet.vip",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.21.82.162",
+        "172.67.159.91"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.21.82.162",
+        "172.67.159.91"
+      ]
+    },
+    {
+      "domain": "juegalo.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.21.6.117",
+        "172.67.134.209"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.21.6.117",
+        "172.67.134.209"
+      ]
+    },
+    {
+      "domain": "jugabet.cl",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.70.143",
+        "104.26.4.177",
+        "104.26.5.177"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.70.143",
+        "104.26.4.177",
+        "104.26.5.177"
+      ]
+    },
+    {
+      "domain": "lat.betano.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.16.229.108",
+        "104.16.228.108"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.16.229.108",
+        "104.16.228.108"
+      ]
+    },
+    {
+      "domain": "latamwinonline.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.212.212",
+        "104.21.53.124"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.212.212",
+        "104.21.53.124"
+      ]
+    },
+    {
+      "domain": "melbet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "178.253.29.189"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "178.253.29.189"
+      ]
+    },
+    {
+      "domain": "micasino.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "34.149.24.26"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "34.149.24.26"
+      ]
+    },
+    {
+      "domain": "micasinoenvivo.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "34.149.24.26"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "34.149.24.26"
+      ]
+    },
+    {
+      "domain": "pin-up.world",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "188.244.122.104",
+        "188.244.122.1"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "188.244.122.104",
+        "188.244.122.1"
+      ]
+    },
+    {
+      "domain": "playglobal5.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.28.29",
+        "104.18.29.29"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.28.29",
+        "104.18.29.29"
+      ]
+    },
+    {
+      "domain": "rab0na-2417.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "185.207.199.75"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "185.207.199.75"
+      ]
+    },
+    {
+      "domain": "rabona.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "185.207.198.130"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "185.207.198.130"
+      ]
+    },
+    {
+      "domain": "rojabet.cl",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.21.46.185",
+        "172.67.141.97"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.21.46.185",
+        "172.67.141.97"
+      ]
+    },
+    {
+      "domain": "rojabet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.215.163",
+        "104.21.83.67"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.215.163",
+        "104.21.83.67"
+      ]
+    },
+    {
+      "domain": "stake.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.37.229",
+        "172.64.150.27"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.37.229",
+        "172.64.150.27"
+      ]
+    },
+    {
+      "domain": "tikitaka.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "185.207.197.53"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "185.207.197.53"
+      ]
+    },
+    {
+      "domain": "tonybet.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.3.49",
+        "104.18.2.49"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.3.49",
+        "104.18.2.49"
+      ]
+    },
+    {
+      "domain": "winchile.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "18.164.21.33",
+        "18.164.21.28",
+        "18.164.21.38"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "18.164.21.33",
+        "18.164.21.28",
+        "18.164.21.38"
+      ]
+    },
+    {
+      "domain": "www.allsport365.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.64.151.106",
+        "104.18.36.150"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.64.151.106",
+        "104.18.36.150"
+      ]
+    },
+    {
+      "domain": "www.apuestasroyal.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.20.20.118",
+        "172.66.159.9"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.20.20.118",
+        "172.66.159.9"
+      ]
+    },
+    {
+      "domain": "www.betcris.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.17.177.89",
+        "104.16.186.79"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.17.177.89",
+        "104.16.186.79"
+      ]
+    },
+    {
+      "domain": "www.jackpotcitycasino.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.17.12.41",
+        "104.17.13.41"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.17.12.41",
+        "104.17.13.41"
+      ]
+    },
+    {
+      "domain": "www.juegaconelking.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "172.67.169.117",
+        "104.21.63.40"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "172.67.169.117",
+        "104.21.63.40"
+      ]
+    },
+    {
+      "domain": "www.nayafacil-903.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.3.108",
+        "104.18.2.108"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.3.108",
+        "104.18.2.108"
+      ]
+    },
+    {
+      "domain": "www.z2.bet365.com",
+      "state": "resolucion_observada",
+      "r1_rcode": "NOERROR",
+      "r1_ips": [
+        "104.18.32.90",
+        "172.64.155.166"
+      ],
+      "r2_rcode": "NOERROR",
+      "r2_ips": [
+        "104.18.32.90",
+        "172.64.155.166"
+      ]
+    }
+  ],
+  "parity_24_domains": {
+    "udp": {
+      "queries": 96,
+      "ok": 96,
+      "median_rtt_ms": 3.35
+    },
+    "tcp": {
+      "queries": 96,
+      "ok": 96,
+      "median_rtt_ms": 5.55
+    },
+    "dot": {
+      "queries": 96,
+      "ok": 96,
+      "median_rtt_ms": 22.51
+    }
+  },
+  "parity_exact": {
+    "udp_vs_tcp": {
+      "matched": 96,
+      "compared": 96
+    },
+    "tcp_vs_dot": {
+      "matched": 96,
+      "compared": 96
+    },
+    "udp_vs_dot": {
+      "matched": 96,
+      "compared": 96
+    }
+  },
+  "elapsed_s": 13.2
+}

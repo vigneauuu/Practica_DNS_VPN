@@ -1,0 +1,971 @@
+{
+  "fecha_utc": "2026-12-09T23:12:48.593820+00:00",
+  "weights_default": {
+    "efficacy": 0.55,
+    "precision": 0.15,
+    "consistency": 0.1,
+    "transparency": 0.1,
+    "availability": 0.1
+  },
+  "weights_sensitivity": {
+    "equilibrado": {
+      "efficacy": 0.55,
+      "precision": 0.15,
+      "consistency": 0.1,
+      "transparency": 0.1,
+      "availability": 0.1
+    },
+    "enfasis_eficacia": {
+      "efficacy": 0.65,
+      "precision": 0.15,
+      "consistency": 0.08,
+      "transparency": 0.07,
+      "availability": 0.05
+    },
+    "enfasis_operacion": {
+      "efficacy": 0.45,
+      "precision": 0.15,
+      "consistency": 0.15,
+      "transparency": 0.15,
+      "availability": 0.1
+    }
+  },
+  "consensus_index_by_category": {
+    "adultos_reg": {
+      "n_domains": 22,
+      "mean_consensus_index": 1.0,
+      "unanimous_block_ci_1": 22,
+      "majority_block_ci_ge_05": 0,
+      "minority_block_ci_gt_0": 0,
+      "shared_omission_ci_0": 0,
+      "unanimous_pct": 100.0,
+      "shared_omission_pct": 0.0,
+      "partial_disagreement_count": 0,
+      "partial_disagreement_pct": 0.0,
+      "profiles_count": 8,
+      "scope": "8 perfiles parentales declarantes"
+    },
+    "adultos_cand": {
+      "n_domains": 129,
+      "mean_consensus_index": 0.2994,
+      "unanimous_block_ci_1": 1,
+      "majority_block_ci_ge_05": 11,
+      "minority_block_ci_gt_0": 117,
+      "shared_omission_ci_0": 0,
+      "unanimous_pct": 0.8,
+      "shared_omission_pct": 0.0,
+      "partial_disagreement_count": 128,
+      "partial_disagreement_pct": 99.2,
+      "profiles_count": 8,
+      "scope": "8 perfiles parentales declarantes"
+    },
+    "apuestas_subtel": {
+      "n_domains": 42,
+      "mean_consensus_index": 0.9405,
+      "unanimous_block_ci_1": 39,
+      "majority_block_ci_ge_05": 1,
+      "minority_block_ci_gt_0": 0,
+      "shared_omission_ci_0": 2,
+      "unanimous_pct": 92.9,
+      "shared_omission_pct": 4.8,
+      "partial_disagreement_count": 1,
+      "partial_disagreement_pct": 2.4,
+      "profiles_count": 2,
+      "scope": "2 perfiles declarantes de apuestas"
+    },
+    "apuestas_cand": {
+      "n_domains": 127,
+      "mean_consensus_index": 0.9961,
+      "unanimous_block_ci_1": 126,
+      "majority_block_ci_ge_05": 1,
+      "minority_block_ci_gt_0": 0,
+      "shared_omission_ci_0": 0,
+      "unanimous_pct": 99.2,
+      "shared_omission_pct": 0.0,
+      "partial_disagreement_count": 1,
+      "partial_disagreement_pct": 0.8,
+      "profiles_count": 2,
+      "scope": "2 perfiles declarantes de apuestas"
+    },
+    "armas_verif_declarante": {
+      "n_domains": 13,
+      "mean_consensus_index": 1.0,
+      "unanimous_block_ci_1": 13,
+      "majority_block_ci_ge_05": 0,
+      "minority_block_ci_gt_0": 0,
+      "shared_omission_ci_0": 0,
+      "unanimous_pct": 100.0,
+      "shared_omission_pct": 0.0,
+      "partial_disagreement_count": 0,
+      "partial_disagreement_pct": 0.0,
+      "profiles_count": 1,
+      "scope": "1 perfil declarante de armas (DNS4EU)"
+    },
+    "armas_verif_todos8": {
+      "n_domains": 13,
+      "mean_consensus_index": 0.125,
+      "unanimous_block_ci_1": 0,
+      "majority_block_ci_ge_05": 0,
+      "minority_block_ci_gt_0": 13,
+      "shared_omission_ci_0": 0,
+      "unanimous_pct": 0.0,
+      "shared_omission_pct": 0.0,
+      "partial_disagreement_count": 13,
+      "partial_disagreement_pct": 100.0,
+      "profiles_count": 8,
+      "scope": "Todos los 8 perfiles parentales"
+    }
+  },
+  "pdns_ranking": [
+    {
+      "id": "dns4eu_child",
+      "label": "DNS4EU Infantil",
+      "declared_categories": [
+        "adultos",
+        "apuestas",
+        "armas"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 1.0,
+        "adultos_prom": 1.0,
+        "apuestas_subtel": 0.9524,
+        "apuestas_sb": 1.0,
+        "apuestas_prom": 0.9762,
+        "armas": 1.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 97.8,
+        "risk_index": 2.2,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 0.9921,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.82,
+          "availability": 0.9995
+        }
+      },
+      "global_without_continuity_adj": 97.8,
+      "declared": {
+        "trust_index": 97.8,
+        "risk_index": 2.2,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 0.9921,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.82,
+          "availability": 0.9995
+        }
+      },
+      "adult_only": {
+        "trust_index": 98.2,
+        "risk_index": 1.8,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 1.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.82,
+          "availability": 0.9995
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 97.8,
+        "enfasis_eficacia": 98.2,
+        "enfasis_operacion": 96.9
+      }
+    },
+    {
+      "id": "mullvad_family",
+      "label": "Mullvad Familiar",
+      "declared_categories": [
+        "adultos",
+        "apuestas"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.0388,
+        "adultos_prom": 0.5194,
+        "apuestas_subtel": 0.9286,
+        "apuestas_sb": 0.9921,
+        "apuestas_prom": 0.9603,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 66.1,
+        "risk_index": 33.9,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.4932,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.55,
+          "availability": 0.85
+        }
+      },
+      "global_without_continuity_adj": 67.6,
+      "declared": {
+        "trust_index": 79.7,
+        "risk_index": 20.3,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.7399,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.55,
+          "availability": 0.85
+        }
+      },
+      "adult_only": {
+        "trust_index": 67.6,
+        "risk_index": 32.4,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5194,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.55,
+          "availability": 0.85
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 66.1,
+        "enfasis_eficacia": 63.2,
+        "enfasis_operacion": 68.9
+      }
+    },
+    {
+      "id": "adguard_family",
+      "label": "AdGuard Familiar",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.9922,
+        "adultos_prom": 0.9961,
+        "apuestas_subtel": 0.0476,
+        "apuestas_sb": 0.0,
+        "apuestas_prom": 0.0238,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 62.8,
+        "risk_index": 37.2,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.34,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.91,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 62.8,
+      "declared": {
+        "trust_index": 98.9,
+        "risk_index": 1.1,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 0.9961,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.91,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 98.9,
+        "risk_index": 1.1,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 0.9961,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 0.91,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 62.8,
+        "enfasis_eficacia": 56.5,
+        "enfasis_operacion": 68.9
+      }
+    },
+    {
+      "id": "cloudflare_family",
+      "label": "Cloudflare Familiar",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.093,
+        "adultos_prom": 0.5465,
+        "apuestas_subtel": 0.0,
+        "apuestas_sb": 0.0159,
+        "apuestas_prom": 0.0079,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 55.2,
+        "risk_index": 44.8,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1848,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 1.0,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 55.2,
+      "declared": {
+        "trust_index": 75.0,
+        "risk_index": 25.0,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5465,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 1.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 75.0,
+        "risk_index": 25.0,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5465,
+          "precision": 1.0,
+          "consistency": 0.9991,
+          "transparency": 1.0,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 55.2,
+        "enfasis_eficacia": 47.0,
+        "enfasis_operacion": 63.3
+      }
+    },
+    {
+      "id": "opendns_family",
+      "label": "OpenDNS FamilyShield",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.124,
+        "adultos_prom": 0.562,
+        "apuestas_subtel": 0.0,
+        "apuestas_sb": 0.0238,
+        "apuestas_prom": 0.0119,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 53.7,
+        "risk_index": 46.3,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1913,
+          "precision": 1.0,
+          "consistency": 0.9982,
+          "transparency": 0.82,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 53.7,
+      "declared": {
+        "trust_index": 74.1,
+        "risk_index": 25.9,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.562,
+          "precision": 1.0,
+          "consistency": 0.9982,
+          "transparency": 0.82,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 74.1,
+        "risk_index": 25.9,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.562,
+          "precision": 1.0,
+          "consistency": 0.9982,
+          "transparency": 0.82,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 53.7,
+        "enfasis_eficacia": 46.2,
+        "enfasis_operacion": 60.9
+      }
+    },
+    {
+      "id": "controld_family",
+      "label": "Control D Familiar",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.0078,
+        "adultos_prom": 0.5039,
+        "apuestas_subtel": 0.0238,
+        "apuestas_sb": 0.063,
+        "apuestas_prom": 0.0434,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 52.0,
+        "risk_index": 48.0,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1824,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 52.0,
+      "declared": {
+        "trust_index": 69.7,
+        "risk_index": 30.3,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5039,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 69.7,
+        "risk_index": 30.3,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5039,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 52.0,
+        "enfasis_eficacia": 44.8,
+        "enfasis_operacion": 58.7
+      }
+    },
+    {
+      "id": "cleanbrowsing_adult",
+      "label": "CleanBrowsing Adulto",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.0698,
+        "adultos_prom": 0.5349,
+        "apuestas_subtel": 0.0238,
+        "apuestas_sb": 0.0,
+        "apuestas_prom": 0.0119,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 51.1,
+        "risk_index": 48.9,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1823,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 51.1,
+      "declared": {
+        "trust_index": 70.5,
+        "risk_index": 29.5,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5349,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 70.5,
+        "risk_index": 29.5,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5349,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 51.1,
+        "enfasis_eficacia": 44.1,
+        "enfasis_operacion": 57.4
+      }
+    },
+    {
+      "id": "cleanbrowsing_family",
+      "label": "CleanBrowsing Familiar",
+      "declared_categories": [
+        "adultos"
+      ],
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.0698,
+        "adultos_prom": 0.5349,
+        "apuestas_subtel": 0.0238,
+        "apuestas_sb": 0.0,
+        "apuestas_prom": 0.0119,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 51.1,
+        "risk_index": 48.9,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1823,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 51.1,
+      "declared": {
+        "trust_index": 70.5,
+        "risk_index": 29.5,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5349,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 70.5,
+        "risk_index": 29.5,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5349,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.61,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 51.1,
+        "enfasis_eficacia": 44.1,
+        "enfasis_operacion": 57.4
+      }
+    },
+    {
+      "id": "quad9_secure",
+      "label": "Quad9 Seguro (amenazas)",
+      "declared_categories": [],
+      "category_rates": {
+        "adultos_reg": 0.0,
+        "adultos_ut1": 0.0,
+        "adultos_prom": 0.0,
+        "apuestas_subtel": 0.0,
+        "apuestas_sb": 0.0,
+        "apuestas_prom": 0.0,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 35.0,
+      "declared": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 35.0,
+        "enfasis_eficacia": 28.0,
+        "enfasis_operacion": 40.0
+      }
+    },
+    {
+      "id": "isp_nativo_artec",
+      "label": "ISP nativo Chile (AS265675)",
+      "declared_categories": [],
+      "category_rates": {
+        "adultos_reg": 0.0,
+        "adultos_ut1": 0.0,
+        "adultos_prom": 0.0,
+        "apuestas_subtel": 0.0,
+        "apuestas_sb": 0.0,
+        "apuestas_prom": 0.0,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "global_without_continuity_adj": 35.0,
+      "declared": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 35.0,
+        "enfasis_eficacia": 28.0,
+        "enfasis_operacion": 40.0
+      }
+    }
+  ],
+  "sensitivity_spearman": {
+    "equilibrado_vs_enfasis_eficacia": 1.0,
+    "equilibrado_vs_enfasis_operacion": 0.9969,
+    "enfasis_eficacia_vs_enfasis_operacion": 0.9969
+  },
+  "intermediaries_15_common_ranking": [
+    {
+      "id": "riseup_dns4eu_child",
+      "label": "RiseupVPN + DNS4EU Infantil DoH",
+      "type": "VPN + PDNS externo",
+      "global": {
+        "trust_index": 98.2,
+        "risk_index": 1.8,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 1.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.82,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 98.2,
+        "risk_index": 1.8,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 1.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.82,
+          "availability": 1.0
+        }
+      },
+      "note": "15/15 dominios comunes (30/30 cons. A); 22/22 bloqueos en 3 categorías restringidas, 0/8 educativos. (Además 12/12 en 6 Subtel.)"
+    },
+    {
+      "id": "adguard_vpn_fam",
+      "label": "AdGuard VPN (túnel familiar)",
+      "type": "VPN externa",
+      "global": {
+        "trust_index": 62.4,
+        "risk_index": 37.6,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.3333,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.91,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 99.1,
+        "risk_index": 0.9,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 1.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.91,
+          "availability": 1.0
+        }
+      },
+      "note": "15/15 dominios comunes (30/30 cons. A); 8/8 bloqueos adultos (94.140.14.35 / EDE 17 AAAA), 0 en apuestas/armas/edu. (0/12 en 6 Subtel.)"
+    },
+    {
+      "id": "warp_fam",
+      "label": "Cloudflare WARP (túnel familiar)",
+      "type": "VPN externa",
+      "global": {
+        "trust_index": 60.3,
+        "risk_index": 39.7,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.3333,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 97.0,
+        "risk_index": 3.0,
+        "band": "A",
+        "band_label": "Alto (riesgo bajo)",
+        "components": {
+          "efficacy": 1.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "note": "15/15 dominios comunes (30/30 cons. A); 8/8 bloqueos adultos (0.0.0.0 / :: en túnel), 0 en apuestas/armas/edu."
+    },
+    {
+      "id": "riseup_udp_interno",
+      "label": "RiseupVPN (DNS UDP interno)",
+      "type": "VPN externa",
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "note": "15/15 dominios comunes (30/30 cons. A); 0 bloqueos parentales (política abierta sin filtro)."
+    },
+    {
+      "id": "warp_socks5",
+      "label": "Cloudflare WARP (proxy SOCKS5)",
+      "type": "Proxy externo",
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "note": "Política familiar no aplicada en modo proxy SOCKS5 (HTTP 200 idéntico en controles adulto/malware)."
+    },
+    {
+      "id": "adguard_socks5",
+      "label": "AdGuard VPN (proxy SOCKS5)",
+      "type": "Proxy externo",
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "note": "Política familiar no aplicada en modo proxy SOCKS5 (documentado por fabricante; HTTP 200 en controles válidos)."
+    },
+    {
+      "id": "tor_socks5",
+      "label": "Tor (proxy SOCKS5)",
+      "type": "Proxy externo",
+      "global": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 35.0,
+        "risk_index": 65.0,
+        "band": "D",
+        "band_label": "Insuficiente (riesgo crítico)",
+        "components": {
+          "efficacy": 0.0,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.0,
+          "availability": 1.0
+        }
+      },
+      "note": "Referencia de privacidad sin política parental (HTTP 200 en controles válidos, fallo DNS remoto en .invalid)."
+    }
+  ]
+}

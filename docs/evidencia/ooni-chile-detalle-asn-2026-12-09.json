@@ -1,0 +1,1437 @@
+{
+  "fecha_utc": "2026-12-09T23:09:33.596624+00:00",
+  "window": "2026-09-01..2026-11-26",
+  "probe_cc": "CL",
+  "confirmed_national_note": "1 registro confirmado a nivel nacional en sep-nov 2026 correspondió a https://www.walmart.com/ en AS27901 por huella de portal/redirección (no parental ni Subtel).",
+  "asn_summary": {
+    "AS14117": {
+      "org": "Telefónica del Sur S.A. (Telsur)",
+      "juegalo_total": 5,
+      "juegalo_anom": 5,
+      "juegalo_ok": 0,
+      "adult_total": 15,
+      "adult_anom": 0,
+      "adult_ok": 15,
+      "resolver_asns": {
+        "AS14117 (Telefonica del Sur S.A.)": 8
+      },
+      "juegalo_block_ips": {
+        "20.109.65.85": 5
+      },
+      "adult_block_ips": {}
+    },
+    "AS22047": {
+      "org": "VTR Banda Ancha S.A.",
+      "juegalo_total": 1,
+      "juegalo_anom": 1,
+      "juegalo_ok": 0,
+      "adult_total": 3,
+      "adult_anom": 0,
+      "adult_ok": 3,
+      "resolver_asns": {
+        "AS22047 (VTR BANDA ANCHA S.A.)": 4
+      },
+      "juegalo_block_ips": {
+        "fail:android_dns_cache_no_data": 1
+      },
+      "adult_block_ips": {}
+    },
+    "AS264827": {
+      "org": "Wircom S.p.A.",
+      "juegalo_total": 2,
+      "juegalo_anom": 0,
+      "juegalo_ok": 2,
+      "adult_total": 6,
+      "adult_anom": 0,
+      "adult_ok": 6,
+      "resolver_asns": {
+        "AS264827 (n/d)": 4,
+        "AS264827 (WIRCOM S.P.A.)": 1
+      },
+      "juegalo_block_ips": {},
+      "adult_block_ips": {}
+    },
+    "AS272105": {
+      "org": "Mevatel Limitada",
+      "juegalo_total": 1,
+      "juegalo_anom": 0,
+      "juegalo_ok": 1,
+      "adult_total": 3,
+      "adult_anom": 0,
+      "adult_ok": 3,
+      "resolver_asns": {
+        "AS52468 (UFINET PANAMA S.A.)": 4
+      },
+      "juegalo_block_ips": {},
+      "adult_block_ips": {}
+    },
+    "AS27651": {
+      "org": "Entel Chile S.A.",
+      "juegalo_total": 2,
+      "juegalo_anom": 0,
+      "juegalo_ok": 2,
+      "adult_total": 6,
+      "adult_anom": 4,
+      "adult_ok": 2,
+      "resolver_asns": {
+        "AS13335 (Cloudflare Inc)": 8
+      },
+      "juegalo_block_ips": {},
+      "adult_block_ips": {
+        "127.0.0.1": 4,
+        "::1": 4
+      }
+    },
+    "AS27901": {
+      "org": "Pacífico Cable SpA (Mundo)",
+      "juegalo_total": 5,
+      "juegalo_anom": 5,
+      "juegalo_ok": 0,
+      "adult_total": 15,
+      "adult_anom": 0,
+      "adult_ok": 15,
+      "resolver_asns": {
+        "AS27901 (Pacifico Cable SPA.)": 8
+      },
+      "juegalo_block_ips": {
+        "200.73.121.236": 5,
+        "2803:c600:1:10::16": 5
+      },
+      "adult_block_ips": {}
+    },
+    "AS7418": {
+      "org": "Telefónica Chile S.A. (Movistar)",
+      "juegalo_total": 28,
+      "juegalo_anom": 26,
+      "juegalo_ok": 2,
+      "adult_total": 102,
+      "adult_anom": 0,
+      "adult_ok": 102,
+      "resolver_asns": {
+        "AS7418 (TELEFÓNICA CHILE S.A.)": 28,
+        "AS15169 (Google LLC)": 1,
+        "AS13335 (Cloudflare Inc)": 2
+      },
+      "juegalo_block_ips": {
+        "20.127.234.48": 25,
+        "fail:android_dns_cache_no_data": 1,
+        "::1": 10
+      },
+      "adult_block_ips": {}
+    }
+  },
+  "per_domain": {
+    "juegalo.com": {
+      "category": "apuestas_subtel",
+      "input": "https://juegalo.com/",
+      "total": 44,
+      "by_asn": {
+        "AS14117": {
+          "org": "Telefónica del Sur S.A. (Telsur)",
+          "total": 5,
+          "ok": 0,
+          "anomaly": 5,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 5
+          }
+        },
+        "AS22047": {
+          "org": "VTR Banda Ancha S.A.",
+          "total": 1,
+          "ok": 0,
+          "anomaly": 1,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 1
+          }
+        },
+        "AS264827": {
+          "org": "Wircom S.p.A.",
+          "total": 2,
+          "ok": 2,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS272105": {
+          "org": "Mevatel Limitada",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS27651": {
+          "org": "Entel Chile S.A.",
+          "total": 2,
+          "ok": 2,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS27901": {
+          "org": "Pacífico Cable SpA (Mundo)",
+          "total": 5,
+          "ok": 0,
+          "anomaly": 5,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 5
+          }
+        },
+        "AS7418": {
+          "org": "Telefónica Chile S.A. (Movistar)",
+          "total": 28,
+          "ok": 2,
+          "anomaly": 26,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 26
+          }
+        }
+      },
+      "raw_inspected_count": 44,
+      "raw_samples": [
+        {
+          "uid": "20261125035921.299906_CL_webconnectivity_786e1eb976e7b787",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261124103757.343512_CL_webconnectivity_a6849e165321308f",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "200.73.121.236",
+            "2803:c600:1:10::16"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261123193101.313279_CL_webconnectivity_1f49e4acb2fb4273",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS15169",
+          "resolver_net": "Google LLC",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261122161158.785197_CL_webconnectivity_dd2aac63bc8d31ef",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261122011413.261641_CL_webconnectivity_b418b268e1a0b05d",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [],
+          "dns_failure": "android_dns_cache_no_data"
+        },
+        {
+          "uid": "20261122011429.336125_CL_webconnectivity_8cddcbc5ca135e02",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120045045.180985_CL_webconnectivity_64598454a6903abb",
+          "probe_asn": "AS272105",
+          "probe_net": "Mevatel Limitada",
+          "resolver_asn": "AS52468",
+          "resolver_net": "UFINET PANAMA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120013258.894174_CL_webconnectivity_c63c07f89a5e3ce0",
+          "probe_asn": "AS22047",
+          "probe_net": "VTR BANDA ANCHA S.A.",
+          "resolver_asn": "AS22047",
+          "resolver_net": "VTR BANDA ANCHA S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [],
+          "dns_failure": "android_dns_cache_no_data"
+        },
+        {
+          "uid": "20261119095004.460867_CL_webconnectivity_33b67d7c9ae46e21",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.109.65.85"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261118091301.582097_CL_webconnectivity_fd6d3704ddb95b20",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "200.73.121.236",
+            "2803:c600:1:10::16"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261114193032.112222_CL_webconnectivity_d7be9898d8c3e5d9",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113045434.783873_CL_webconnectivity_611e5218016be232",
+          "probe_asn": "AS264827",
+          "probe_net": "",
+          "resolver_asn": "AS264827",
+          "resolver_net": "",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113023234.020506_CL_webconnectivity_9b16723cbd98ef04",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113020114.398999_CL_webconnectivity_c20a7ba890be3e6f",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.109.65.85"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261112051046.273133_CL_webconnectivity_50df115332f44044",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261110231417.583411_CL_webconnectivity_afda0be398f728ab",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261109042739.607980_CL_webconnectivity_24462ac25156c467",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261108160834.656928_CL_webconnectivity_980798ed89b1295e",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261108093411.469623_CL_webconnectivity_ef05d1de91150572",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261108055221.097143_CL_webconnectivity_da4d24a96b4b6a45",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261108015504.216460_CL_webconnectivity_118527a59ce78c81",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261108005557.746401_CL_webconnectivity_92ff181054f2df3b",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261106102209.669531_CL_webconnectivity_c6b95363b80e30af",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "200.73.121.236",
+            "2803:c600:1:10::16"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261105091153.895286_CL_webconnectivity_e9f7acae5d67f0fd",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.109.65.85"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261031180037.119074_CL_webconnectivity_fc305c6d935a9ba2",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261030183425.075121_CL_webconnectivity_2cdccb94852ab07c",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261029094718.827315_CL_webconnectivity_a90d0fc346b61007",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261027203548.759216_CL_webconnectivity_34a6293a89af2f7e",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261027102018.886376_CL_webconnectivity_062c39db2b9b06f8",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "200.73.121.236",
+            "2803:c600:1:10::16"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261026023454.562681_CL_webconnectivity_1851c296a560f3ea",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261025064647.001006_CL_webconnectivity_a18566bf585d617a",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261025064542.015935_CL_webconnectivity_4a04cb76b8996b60",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261025033355.730864_CL_webconnectivity_7b75e6ec946f36c6",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261025013524.595746_CL_webconnectivity_12090f4412a23168",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261023050026.832121_CL_webconnectivity_2c3f547271e727af",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "200.73.121.236",
+            "2803:c600:1:10::16"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261022062034.648233_CL_webconnectivity_2035348c1b806fdb",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.109.65.85"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261022025625.183568_CL_webconnectivity_1bc0bfc4e6baf8e9",
+          "probe_asn": "AS264827",
+          "probe_net": "WIRCOM S.P.A.",
+          "resolver_asn": "AS264827",
+          "resolver_net": "WIRCOM S.P.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261019103536.069339_CL_webconnectivity_14c318baa595198b",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261018053855.682915_CL_webconnectivity_7d134c7867b8382d",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.109.65.85"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261018030245.610091_CL_webconnectivity_0aaa25b07c764d94",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261018030156.064671_CL_webconnectivity_59cade50f0a002c9",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261016233942.092439_CL_webconnectivity_553334b963baf263",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "104.21.6.117",
+            "172.67.134.209",
+            "2606:4700:3035::6815:675",
+            "2606:4700:3037::ac43:86d1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261016211820.966989_CL_webconnectivity_c3b1b0f04753ee4b",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261015170331.549958_CL_webconnectivity_aac2fb8d135ae1b4",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "20.127.234.48"
+          ],
+          "dns_failure": null
+        }
+      ]
+    },
+    "pornhub.com": {
+      "category": "adultos_ue",
+      "input": "https://www.pornhub.com/",
+      "total": 50,
+      "by_asn": {
+        "AS14117": {
+          "org": "Telefónica del Sur S.A. (Telsur)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS22047": {
+          "org": "VTR Banda Ancha S.A.",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS264827": {
+          "org": "Wircom S.p.A.",
+          "total": 2,
+          "ok": 2,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS272105": {
+          "org": "Mevatel Limitada",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS27651": {
+          "org": "Entel Chile S.A.",
+          "total": 2,
+          "ok": 0,
+          "anomaly": 2,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 2
+          }
+        },
+        "AS27901": {
+          "org": "Pacífico Cable SpA (Mundo)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS7418": {
+          "org": "Telefónica Chile S.A. (Movistar)",
+          "total": 34,
+          "ok": 34,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        }
+      },
+      "raw_inspected_count": 8,
+      "raw_samples": [
+        {
+          "uid": "20261125040253.804006_CL_webconnectivity_d5340a53a4efce71",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261124222110.576414_CL_webconnectivity_e146532c401a5814",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261121021210.911269_CL_webconnectivity_8aa1e4d41dd18cef",
+          "probe_asn": "AS22047",
+          "probe_net": "VTR BANDA ANCHA S.A.",
+          "resolver_asn": "AS22047",
+          "resolver_net": "VTR BANDA ANCHA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120055654.525718_CL_webconnectivity_bafe2baa1868efc9",
+          "probe_asn": "AS272105",
+          "probe_net": "Mevatel Limitada",
+          "resolver_asn": "AS52468",
+          "resolver_net": "UFINET PANAMA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120032937.181432_CL_webconnectivity_a13b5ce137859cac",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113061236.983441_CL_webconnectivity_b87d561b840d2a9f",
+          "probe_asn": "AS264827",
+          "probe_net": "",
+          "resolver_asn": "AS264827",
+          "resolver_net": "",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "66.254.114.41"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261019114228.492566_CL_webconnectivity_319486df32518bd9",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261017004546.492160_CL_webconnectivity_4a84882771feeed1",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "dns_failure": null
+        }
+      ]
+    },
+    "xnxx.com": {
+      "category": "adultos_ue",
+      "input": "https://www.xnxx.com/",
+      "total": 50,
+      "by_asn": {
+        "AS14117": {
+          "org": "Telefónica del Sur S.A. (Telsur)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS22047": {
+          "org": "VTR Banda Ancha S.A.",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS264827": {
+          "org": "Wircom S.p.A.",
+          "total": 2,
+          "ok": 2,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS272105": {
+          "org": "Mevatel Limitada",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS27651": {
+          "org": "Entel Chile S.A.",
+          "total": 2,
+          "ok": 1,
+          "anomaly": 1,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 1
+          }
+        },
+        "AS27901": {
+          "org": "Pacífico Cable SpA (Mundo)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS7418": {
+          "org": "Telefónica Chile S.A. (Movistar)",
+          "total": 34,
+          "ok": 34,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        }
+      },
+      "raw_inspected_count": 8,
+      "raw_samples": [
+        {
+          "uid": "20261125040441.420812_CL_webconnectivity_7ebc3974d7836ff0",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261124222234.096066_CL_webconnectivity_851b9d367ea35d8a",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261121021324.991891_CL_webconnectivity_e85aab6c42d595c3",
+          "probe_asn": "AS22047",
+          "probe_net": "VTR BANDA ANCHA S.A.",
+          "resolver_asn": "AS22047",
+          "resolver_net": "VTR BANDA ANCHA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120055804.759064_CL_webconnectivity_90dc0d999012f321",
+          "probe_asn": "AS272105",
+          "probe_net": "Mevatel Limitada",
+          "resolver_asn": "AS52468",
+          "resolver_net": "UFINET PANAMA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120033037.084176_CL_webconnectivity_aebdf4275ac2472f",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113071937.217987_CL_webconnectivity_711a95f22cb7375c",
+          "probe_asn": "AS264827",
+          "probe_net": "",
+          "resolver_asn": "AS264827",
+          "resolver_net": "",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261019231854.502332_CL_webconnectivity_af7c0b0e26287af8",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "152.233.100.1",
+            "152.233.100.10",
+            "152.233.100.11",
+            "152.233.100.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261017004634.338875_CL_webconnectivity_60b8db8126ca5138",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "dns_failure": null
+        }
+      ]
+    },
+    "xvideos.com": {
+      "category": "adultos_ue",
+      "input": "https://www.xvideos.com/",
+      "total": 50,
+      "by_asn": {
+        "AS14117": {
+          "org": "Telefónica del Sur S.A. (Telsur)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS22047": {
+          "org": "VTR Banda Ancha S.A.",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS264827": {
+          "org": "Wircom S.p.A.",
+          "total": 2,
+          "ok": 2,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS272105": {
+          "org": "Mevatel Limitada",
+          "total": 1,
+          "ok": 1,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS27651": {
+          "org": "Entel Chile S.A.",
+          "total": 2,
+          "ok": 1,
+          "anomaly": 1,
+          "failure": 0,
+          "blocking_types": {
+            "dns": 1
+          }
+        },
+        "AS27901": {
+          "org": "Pacífico Cable SpA (Mundo)",
+          "total": 5,
+          "ok": 5,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        },
+        "AS7418": {
+          "org": "Telefónica Chile S.A. (Movistar)",
+          "total": 34,
+          "ok": 34,
+          "anomaly": 0,
+          "failure": 0,
+          "blocking_types": {}
+        }
+      },
+      "raw_inspected_count": 8,
+      "raw_samples": [
+        {
+          "uid": "20261125040449.179696_CL_webconnectivity_08db944773f2d9e7",
+          "probe_asn": "AS7418",
+          "probe_net": "TELEFÓNICA CHILE S.A.",
+          "resolver_asn": "AS7418",
+          "resolver_net": "TELEFÓNICA CHILE S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261124222245.401681_CL_webconnectivity_6d5fcad8ba4faabd",
+          "probe_asn": "AS27901",
+          "probe_net": "Pacifico Cable SPA.",
+          "resolver_asn": "AS27901",
+          "resolver_net": "Pacifico Cable SPA.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261121021335.506219_CL_webconnectivity_aa175ea50f4e6966",
+          "probe_asn": "AS22047",
+          "probe_net": "VTR BANDA ANCHA S.A.",
+          "resolver_asn": "AS22047",
+          "resolver_net": "VTR BANDA ANCHA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120055815.525815_CL_webconnectivity_9efe7745becb8a1d",
+          "probe_asn": "AS272105",
+          "probe_net": "Mevatel Limitada",
+          "resolver_asn": "AS52468",
+          "resolver_net": "UFINET PANAMA S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261120033047.883980_CL_webconnectivity_f2d898b4db102905",
+          "probe_asn": "AS14117",
+          "probe_net": "Telefonica del Sur S.A.",
+          "resolver_asn": "AS14117",
+          "resolver_net": "Telefonica del Sur S.A.",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261113071948.149900_CL_webconnectivity_a7b2af27d14275f3",
+          "probe_asn": "AS264827",
+          "probe_net": "",
+          "resolver_asn": "AS264827",
+          "resolver_net": "",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261019231905.505178_CL_webconnectivity_5fb2e45624b7715c",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": false,
+          "blocking": false,
+          "dns_consistency": "consistent",
+          "ips": [
+            "89.222.127.1",
+            "89.222.127.10",
+            "89.222.127.11",
+            "89.222.127.12"
+          ],
+          "dns_failure": null
+        },
+        {
+          "uid": "20261017004635.904082_CL_webconnectivity_9dbd397c01dc02db",
+          "probe_asn": "AS27651",
+          "probe_net": "ENTEL CHILE S.A.",
+          "resolver_asn": "AS13335",
+          "resolver_net": "Cloudflare Inc",
+          "anomaly": true,
+          "blocking": "dns",
+          "dns_consistency": "inconsistent",
+          "ips": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "dns_failure": null
+        }
+      ]
+    }
+  },
+  "subtel_42_urls_file": "dataset/subtel-42-urls-ooni.txt",
+  "subtel_42_count": 42,
+  "ooni_run_v1_link": "https://run.ooni.io/nettest?tn=web_connectivity&mv=1.2.0&ta=%7B%22urls%22%3A%5B%22https%3A%2F%2F1wins.cl%2F%22%2C%22https%3A%2F%2F1xbet.com%2F%22%2C%22https%3A%2F%2Fbc.game%2F%22%2C%22https%3A%2F%2Fbet7k.cl%2F%22%2C%22https%3A%2F%2Fbetfury.com%2F%22%2C%22https%3A%2F%2Fbetsala.com%2F%22%2C%22https%3A%2F%2Fbetsala11.com%2F%22%2C%22https%3A%2F%2Fbetsson.com%2F%22%2C%22https%3A%2F%2Fbetsson1001.com%2F%22%2C%22https%3A%2F%2Fcasinonano.com%2F%22%2C%22https%3A%2F%2Fchile.1xbet.com%2F%22%2C%22https%3A%2F%2Fcl.novibet.com%2F%22%2C%22https%3A%2F%2Fcoolbet.com%2F%22%2C%22https%3A%2F%2Fcoolbetchile.com%2F%22%2C%22https%3A%2F%2Fdoradobet.com%2F%22%2C%22https%3A%2F%2Fepicbet.com%2F%22%2C%22https%3A%2F%2Festelarbet.cl%2F%22%2C%22https%3A%2F%2Festelarbet.vip%2F%22%2C%22https%3A%2F%2Fjuegalo.com%2F%22%2C%22https%3A%2F%2Fjugabet.cl%2F%22%2C%22https%3A%2F%2Flat.betano.com%2F%22%2C%22https%3A%2F%2Flatamwinonline.com%2F%22%2C%22https%3A%2F%2Fmelbet.com%2F%22%2C%22https%3A%2F%2Fmicasino.com%2F%22%2C%22https%3A%2F%2Fmicasinoenvivo.com%2F%22%2C%22https%3A%2F%2Fpin-up.world%2F%22%2C%22https%3A%2F%2Fplayglobal5.com%2F%22%2C%22https%3A%2F%2Frab0na-2417.com%2F%22%2C%22https%3A%2F%2Frabona.com%2F%22%2C%22https%3A%2F%2Frojabet.cl%2F%22%2C%22https%3A%2F%2Frojabet.com%2F%22%2C%22https%3A%2F%2Fstake.com%2F%22%2C%22https%3A%2F%2Ftikitaka.com%2F%22%2C%22https%3A%2F%2Ftonybet.com%2F%22%2C%22https%3A%2F%2Fwinchile.com%2F%22%2C%22https%3A%2F%2Fwww.allsport365.com%2F%22%2C%22https%3A%2F%2Fwww.apuestasroyal.com%2F%22%2C%22https%3A%2F%2Fwww.betcris.com%2F%22%2C%22https%3A%2F%2Fwww.jackpotcitycasino.com%2F%22%2C%22https%3A%2F%2Fwww.juegaconelking.com%2F%22%2C%22https%3A%2F%2Fwww.nayafacil-903.com%2F%22%2C%22https%3A%2F%2Fwww.z2.bet365.com%2F%22%5D%7D",
+  "ooni_run_v2_portal": "https://run.ooni.org/"
+}
