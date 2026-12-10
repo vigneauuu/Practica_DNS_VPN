@@ -325,24 +325,26 @@ def main() -> None:
         "enfasis_eficacia_vs_enfasis_operacion": spearman_rank_correlation(eff_vec, op_vec),
     }
 
-    # 4. Homogeneous 15-domain VPN & SOCKS5 Proxy Ranking (4 adult, 4 gambling, 3 weapons, 4 edu = 15 common domains)
-    # Exact verified data from warp-2026-11-18.json, adguard-vpn-2026-11-20.json, riseup-2026-11-19.json, tor-proxy-2026-11-19.json
+    # 4. Ranking de intermediarios externos:
+    #    - Túneles VPN: núcleo homogéneo de 15 dominios comunes (4 adultos, 4 apuestas, 3 armas, 4 educativos; 2 rondas en A).
+    #    - Proxies SOCKS5: evaluados sobre los 4 controles técnicos HTTPS (sin política parental propia).
+    #    Nota: en warp_full.json el túnel WARP familiar devolvió 0.0.0.0/:: con EDE 17 (Filtered) en A y AAAA (T = 1.00).
     vpn_proxy_entries = [
         # (id, label, tipo, eff_adult, eff_gamble, eff_weapons, precision, consistency, transparency, availability, scope_note)
         ("riseup_dns4eu_child", "RiseupVPN + DNS4EU Infantil DoH", "VPN + PDNS externo", 1.0, 1.0, 1.0, 1.0, 1.0, 0.60*0.70 + 0.40*1.0, 1.0,
-         "15/15 dominios comunes (30/30 cons. A); 22/22 bloqueos en 3 categorías restringidas, 0/8 educativos. (Además 12/12 en 6 Subtel.)"),
+         "Túnel DNS (15 dom. comunes, n=30 A): 22/22 bloqueos en 3 categorías, 0/8 educativos. (Además 12/12 en 6 Subtel.)"),
+        ("warp_fam", "Cloudflare WARP (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*1.00 + 0.40*1.0, 1.0,
+         "Túnel DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (0.0.0.0/:: + EDE 17 en A y AAAA), 0 en apuestas/armas/edu."),
         ("adguard_vpn_fam", "AdGuard VPN (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*0.85 + 0.40*1.0, 1.0,
-         "15/15 dominios comunes (30/30 cons. A); 8/8 bloqueos adultos (94.140.14.35 / EDE 17 AAAA), 0 en apuestas/armas/edu. (0/12 en 6 Subtel.)"),
-        ("warp_fam", "Cloudflare WARP (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*0.50 + 0.40*1.0, 1.0,
-         "15/15 dominios comunes (30/30 cons. A); 8/8 bloqueos adultos (0.0.0.0 / :: en túnel), 0 en apuestas/armas/edu."),
+         "Túnel DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (94.140.14.35 / EDE 17 AAAA), 0 en apuestas/armas/edu. (0/12 Subtel.)"),
         ("riseup_udp_interno", "RiseupVPN (DNS UDP interno)", "VPN externa", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "15/15 dominios comunes (30/30 cons. A); 0 bloqueos parentales (política abierta sin filtro)."),
+         "Túnel DNS (15 dom. comunes, n=30 A): 0 bloqueos parentales (política abierta sin filtro)."),
         ("warp_socks5", "Cloudflare WARP (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "Política familiar no aplicada en modo proxy SOCKS5 (HTTP 200 idéntico en controles adulto/malware)."),
+         "4 controles técnicos HTTPS: política familiar no aplicada en modo SOCKS5 (HTTP 200 y SHA-256 idéntico)."),
         ("adguard_socks5", "AdGuard VPN (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "Política familiar no aplicada en modo proxy SOCKS5 (documentado por fabricante; HTTP 200 en controles válidos)."),
+         "4 controles técnicos HTTPS: política familiar no soportada en modo SOCKS5 por diseño del cliente."),
         ("tor_socks5", "Tor (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "Referencia de privacidad sin política parental (HTTP 200 en controles válidos, fallo DNS remoto en .invalid)."),
+         "4 controles técnicos HTTPS: referencia abierta sin política parental (HTTP 200 en 3 válidos, fallo DNS remoto en .invalid)."),
     ]
 
     intermediaries_scores = []
@@ -350,20 +352,13 @@ def main() -> None:
         eff_g = (ea + eg + ew) / 3.0
         cg = TrustComponents(eff_g, prec, cons, trans, avail)
         ca = TrustComponents(ea, prec, cons, trans, avail)
-        # Note: for proxies without parental policy, we also show explicit parental efficacy = 0 -> Band C/D!
-        # Wait: let's check what Band a 0-efficacy open service gets under 45/20/15/10/10!
-        # 0*0.45 + 1*0.20 + 1*0.15 + 0*0.10 + 1*0.10 = 45.0 (Band C)!
-        # WAIT A SECOND! Should an open resolver / proxy with 0% parental blocking get Band C (45) or Band D (<40)?!
-        # THINK! Prof. Boettcher said: "si un servicio NO filtra nada parental (0% eficacia), su riesgo parental es CRÍTICO (Banda D)!"
-        # Let's check: with weights 0.50*E + 0.15*P + 0.15*C + 0.10*T + 0.10*D, 0% efficacy = 40.0;
-        # EVEN BETTER: if precision P (avoiding false positives) is ONLY credited proportionally when blocking exists, OR if efficacy has a gate/weight 0.55 or multiplicative parental factor,
-        # let's check clean formula right now!
         intermediaries_scores.append({
             "id": vid, "label": lbl, "type": vtype,
             "global": compute_trust_index(cg, DEFAULT_WEIGHTS),
             "adult_only": compute_trust_index(ca, DEFAULT_WEIGHTS),
             "note": note,
         })
+    intermediaries_scores.sort(key=lambda x: x["global"]["trust_index"], reverse=True)
 
     out = {
         "fecha_utc": datetime.now(timezone.utc).isoformat(),

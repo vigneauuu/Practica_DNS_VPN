@@ -27,11 +27,10 @@ def test_landis_koch_thresholds():
 
 def test_jaccard_thresholds():
     assert interpret_jaccard(None) == "indefinido"
-    assert interpret_jaccard(0.05) == "muy_baja"
-    assert interpret_jaccard(0.33) == "baja"
-    assert interpret_jaccard(0.50) == "moderada"
-    assert interpret_jaccard(0.74) == "alta"
-    assert interpret_jaccard(0.99) == "muy_alta"
+    assert interpret_jaccard(0.05) == "baja"
+    assert interpret_jaccard(0.33) == "moderada_baja"
+    assert interpret_jaccard(0.65) == "moderada_alta"
+    assert interpret_jaccard(0.99) == "alta"
 
 
 def test_trust_band_boundaries():

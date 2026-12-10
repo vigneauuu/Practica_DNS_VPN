@@ -30,9 +30,13 @@ C_ERR = "#CA0020"      # Rojo carmesí: Error de red / Fallo
 C_OK = "#1B7837"       # Verde bosque: Verificado / Disponible
 
 
+from decimal import Decimal, ROUND_HALF_UP
+
 def fmt_es(val: float, dec: int = 1) -> str:
-    """Formatea un número flotante con coma decimal en español."""
-    return f"{val:.{dec}f}".replace(".", ",")
+    """Formatea un número flotante con redondeo half-up y coma decimal en español."""
+    q = Decimal("1") if dec == 0 else Decimal("1." + "0" * dec)
+    d = Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP)
+    return format(d, f".{dec}f").replace(".", ",")
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -161,50 +165,58 @@ def fig5_cobertura_pares_reclasificado() -> None:
 
 
 def fig6_benchmark_9_proveedores() -> None:
-    """Comparación unificada de nueve perfiles de ocho proveedores (8 parentales + Quad9 Seguro) sobre el conjunto insesgado A-Z (DoH, A)."""
+    """Comparación unificada de 8 perfiles parentales, Quad9 Seguro e ISP nativo chileno (AS265675) en A."""
     ev = json.loads((EV_DIR / "benchmark-pdns-2026-11-26.json").read_text())
+    isp = json.loads((EV_DIR / "isp-nativo-chile-2026-12-09.json").read_text())
     live_g = ev["live_by_group_cf_std_A"]
     cnt_g = ev["group_counts"]
     profiles = [
         "dns4eu_child", "mullvad_family", "adguard_family", "cloudflare_family",
-        "opendns_family", "cleanbrowsing_adult", "cleanbrowsing_family", "controld_family", "quad9_secure",
+        "opendns_family", "cleanbrowsing_adult", "cleanbrowsing_family", "controld_family",
+        "quad9_secure", "isp_nativo_artec",
     ]
+    labels_ext = dict(LABELS_PROFILE, isp_nativo_artec="ISP nativo Chile (AS265675)")
     groups = [
         ("adultos_reg", f"Adulto reg.\n(UE/Ofcom, n={cnt_g['adultos_reg']})"),
         ("adultos_cand", f"Adulto UT1 A–Z\n({live_g.get('adultos_cand', 0)}/{cnt_g['adultos_cand']} act.)"),
         ("apuestas_subtel", f"Apuestas Subtel\n(Chile, n={cnt_g['apuestas_subtel']})"),
         ("apuestas_cand", f"Apuestas SB A–Z\n({live_g.get('apuestas_cand', 0)}/{cnt_g['apuestas_cand']} act.)"),
         ("armas_verif", f"Fabr. de armas\n(oficiales, n={cnt_g['armas_verif']})"),
-        ("educativo_verif", f"Educativo\n(CRUCH/IPEDS, n={cnt_g['educativo_verif']})"),
+        ("educativo_verif", f"Educativo\n(univ., n={cnt_g['educativo_verif']})"),
     ]
     mat = np.zeros((len(profiles), len(groups)))
     ann = [["" for _ in groups] for _ in profiles]
 
     for i, pid in enumerate(profiles):
         for j, (gkey, _) in enumerate(groups):
-            info = ev["summary_by_group"][pid]["A"][gkey]
-            st = info["states_ref_comparable"]
-            blk = st.get("bloqueo_senalizado", 0)
-            res = st.get("resolucion_observada", 0)
+            if pid == "isp_nativo_artec":
+                st = isp["summary_by_group"]["A"][gkey]
+                blk = st.get("bloqueo_senalizado", 0)
+                res = st.get("resolucion_observada", 0)
+            else:
+                info = ev["summary_by_group"][pid]["A"][gkey]
+                st = info["states_ref_comparable"]
+                blk = st.get("bloqueo_senalizado", 0)
+                res = st.get("resolucion_observada", 0)
             denom = blk + res
             pct = (blk / denom * 100.0) if denom > 0 else 0.0
             mat[i, j] = pct
             ann[i][j] = f"{fmt_es(pct, 1)} %\n({blk}/{denom})" if denom > 0 else "s/ref"
 
-    fig, ax = plt.subplots(figsize=(9.3, 4.7))
+    fig, ax = plt.subplots(figsize=(9.3, 5.05))
     im = ax.imshow(mat, cmap="PuBu", vmin=0, vmax=100, aspect="auto")
 
     for i in range(len(profiles)):
         for j in range(len(groups)):
             val = mat[i, j]
             txt_color = "white" if val >= 55 else "#111111"
-            ax.text(j, i, ann[i][j], ha="center", va="center", fontsize=8.0,
+            ax.text(j, i, ann[i][j], ha="center", va="center", fontsize=7.9,
                     fontweight="bold" if val > 0 else "normal", color=txt_color)
 
     ax.set_xticks(np.arange(len(groups)))
     ax.set_xticklabels([g[1] for g in groups], fontsize=7.8)
     ax.set_yticks(np.arange(len(profiles)))
-    ax.set_yticklabels([LABELS_PROFILE[p] for p in profiles], fontsize=8.4)
+    ax.set_yticklabels([labels_ext[p] for p in profiles], fontsize=8.3)
     # Thin white grid lines between cells
     ax.set_xticks(np.arange(-0.5, len(groups), 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(profiles), 1), minor=True)
@@ -376,7 +388,7 @@ def fig8_transportes_4_capas() -> None:
 
     # Panel B: Cross-transport blocking/response parity bar chart
     pair_items = [
-        ("udp53_vs_tcp53", "UDP/53 frente a TCP/53\n(3 perfiles PDNS sin filtro)"),
+        ("udp53_vs_tcp53", "UDP/53 frente a TCP/53\n(3 PDNS sin filtro parental)"),
         ("tcp53_vs_doh", "TCP/53 frente a DoH\n(10 perfiles PDNS)"),
         ("tcp53_vs_dot853", "TCP/53 frente a DoT/853\n(10 perfiles PDNS)"),
         ("doh_vs_dot853", "DoH frente a DoT/853\n(12 perfiles PDNS)"),
@@ -495,7 +507,7 @@ def fig10_vpn_proxies_externos() -> None:
 
     ax1.barh(y1, blk_p, height=0.62, color=C_BLOCK, label="Bloqueo señalizado (adulto / política DNS4EU)")
     ax1.barh(y1, alw_p, left=blk_p, height=0.62, color=C_ALLOW, label="Resolución observada (permitido o sin filtro)")
-    ax1.barh(y1, err_p, left=blk_p + alw_p, height=0.62, color=C_ERR, label="Error de red (1 espera agotada en armas)")
+    ax1.barh(y1, err_p, left=blk_p + alw_p, height=0.62, color=C_ERR, label="Sin respuesta en ventana (1/30 en armas)")
 
     for i in range(len(rows_a)):
         if blk[i] > 0:
@@ -505,8 +517,8 @@ def fig10_vpn_proxies_externos() -> None:
             ax1.text(blk_p[i] + alw_p[i] / 2, y1[i], f"{int(alw[i])} ({fmt_es(alw_p[i], 1)} %)",
                      ha="center", va="center", color="white", fontweight="bold", fontsize=7.8)
         if err[i] > 0:
-            ax1.text(101.2, y1[i], f"{int(err[i])} err. ({fmt_es(err_p[i], 1)} %)",
-                     ha="left", va="center", color=C_ERR, fontweight="bold", fontsize=7.5)
+            ax1.text(101.2, y1[i], f"{int(err[i])} sin resp. ({fmt_es(err_p[i], 1)} %)",
+                     ha="left", va="center", color=C_ERR, fontweight="bold", fontsize=7.3)
 
     ax1.set_yticks(y1)
     ax1.set_yticklabels([r[0] for r in rows_a], fontsize=8.2)
@@ -543,7 +555,7 @@ def fig11_ooni_chile() -> None:
     fig, ax = plt.subplots(figsize=(7.6, 2.7))
     y = np.arange(len(order_doms))
     ax.barh(y, anom_pct, height=0.56, color=C_OMIT, label="Anomalía reportada en OONI (7 ASN)")
-    ax.barh(y, ok_pct, left=anom_pct, height=0.56, color=C_ALLOW, label="Sin anomalía (ok, 0 fallos en OONI)")
+    ax.barh(y, ok_pct, left=anom_pct, height=0.56, color=C_ALLOW, label="Sin anomalía (ok)")
 
     for i in range(len(order_doms)):
         if anom_pct[i] >= 12:
@@ -585,7 +597,7 @@ def fig12_indice_confiabilidad_bandas() -> None:
         "D": "#C53030",
     }
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.35), gridspec_kw={"width_ratios": [1.18, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.55), gridspec_kw={"width_ratios": [1.10, 1.0]})
 
     def shade_bands(ax):
         ax.axvspan(0, 40, color="#FEE2E2", alpha=0.45, zorder=0)
@@ -594,10 +606,10 @@ def fig12_indice_confiabilidad_bandas() -> None:
         ax.axvspan(80, 100, color="#D1FAE5", alpha=0.50, zorder=0)
         for bx in (40, 60, 80):
             ax.axvline(bx, color="#888888", linestyle="--", linewidth=0.7, alpha=0.7, zorder=1)
-        ax.text(20, -0.78, "Banda D\n(crítico)", ha="center", va="bottom", fontsize=6.6, color="#991B1B", fontweight="bold")
-        ax.text(50, -0.78, "Banda C\n(alto)", ha="center", va="bottom", fontsize=6.6, color="#9A3412", fontweight="bold")
-        ax.text(70, -0.78, "Banda B\n(mod.)", ha="center", va="bottom", fontsize=6.6, color="#1E40AF", fontweight="bold")
-        ax.text(90, -0.78, "Banda A\n(bajo)", ha="center", va="bottom", fontsize=6.6, color="#065F46", fontweight="bold")
+        ax.text(20, -0.78, "Banda D\n(crítico)", ha="center", va="bottom", fontsize=6.0, color="#991B1B", fontweight="bold")
+        ax.text(50, -0.78, "Banda C\n(alto)", ha="center", va="bottom", fontsize=6.0, color="#9A3412", fontweight="bold")
+        ax.text(70, -0.78, "Banda B\n(mod.)", ha="center", va="bottom", fontsize=6.0, color="#1E40AF", fontweight="bold")
+        ax.text(90, -0.78, "Banda A\n(bajo)", ha="center", va="bottom", fontsize=6.0, color="#065F46", fontweight="bold")
 
     # Panel A: PDNS + ISP Nativo
     shade_bands(ax1)
@@ -646,18 +658,77 @@ def fig12_indice_confiabilidad_bandas() -> None:
     ax2.set_xlim(0, 106)
     ax2.set_ylim(len(inter) - 0.35, -1.30)
     ax2.set_xticks([0, 20, 40, 60, 80, 100])
-    ax2.set_xlabel("Índice de Confiabilidad Parental (0–100; 15 dom. comunes)")
+    ax2.set_xlabel("Índice de Confiabilidad (túneles: 15 dom. · proxies: 4 ctrl.)")
     ax2.set_title("B. Túneles VPN y proxies SOCKS5 externos", pad=10, fontsize=9.0)
 
     from matplotlib.patches import Patch
     legend_handles = [
-        Patch(facecolor="#4A5568", alpha=0.88, label="Barras: Global multipolítica (3 categorías, color por banda A–D)"),
+        Patch(facecolor="#4A5568", alpha=0.88, label="Barras: Global (3 categorías parentales, color por banda A–D)"),
         plt.Line2D([0], [0], marker="D", color="w", markerfacecolor="white", markeredgecolor="#111111",
                    markeredgewidth=1.4, markersize=6, label="Rombo: Evaluación solo contenido adulto"),
     ]
     fig.legend(handles=legend_handles, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.54, -0.05), fontsize=7.8)
     fig.tight_layout(rect=[0, 0.04, 1, 1])
     fig.savefig(FIG_DIR / "fig12_indice_confiabilidad_bandas.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig13_mecanismos_bloqueo_pdns() -> None:
+    """Distribución de mecanismos de reescritura DNS y adopción de señalización EDE/SOA
+    entre los ocho perfiles parentales evaluados (contraste con taxonomía de Liu et al.)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.05))
+
+    # Panel A: Mecanismos primarios de reescritura en los 8 perfiles parentales vs Liu et al.
+    mech_labels = [
+        "Página o servidor de aviso\n(AdGuard, OpenDNS, DNS4EU)",
+        "NXDOMAIN sintético\n(CleanBrowsing ×2, Mullvad)",
+        "Sumidero 0.0.0.0 / ::\n(Cloudflare, Control D)",
+        "127.0.0.1 / REFUSED / CNAME\n(en taxonomía de Liu et al.)",
+    ]
+    mech_counts = [3, 3, 2, 0]
+    mech_colors = [C_ALLOW, C_OMIT, C_BLOCK, C_NODATA]
+    y1 = np.arange(len(mech_labels))
+    ax1.barh(y1, mech_counts, height=0.58, color=mech_colors, alpha=0.90)
+    for i, c in enumerate(mech_counts):
+        pct = c / 8.0 * 100.0
+        txt = f"{c}/8 ({fmt_es(pct, 1)} %)"
+        ax1.text(c + 0.10, y1[i], txt, ha="left", va="center", fontsize=7.8, fontweight="bold",
+                 color="#333333" if c > 0 else "#666666")
+    ax1.set_yticks(y1)
+    ax1.set_yticklabels(mech_labels, fontsize=7.5)
+    ax1.set_xlim(0, 4.65)
+    ax1.set_xticks([0, 1, 2, 3, 4])
+    ax1.set_xlabel("Número de perfiles parentales (n = 8)")
+    ax1.set_title("A. Mecanismo de reescritura DNS", pad=7, fontsize=8.8)
+    ax1.grid(axis="x", linestyle=":", alpha=0.5)
+    ax1.invert_yaxis()
+
+    # Panel B: Adopción de EDE 17 (RFC 8914) y huellas SOA/RPZ en capturas
+    sig_labels = [
+        "Sin EDE ni huella SOA\n(Control D, OpenDNS, Mullvad, DNS4EU)",
+        "Sin EDE, con huella SOA RPZ\n(CleanBrowsing Adulto y Familiar)",
+        "EDE 17 explícito en A y AAAA\n(Cloudflare Familiar)",
+        "EDE 17 asimétrico (solo AAAA + SOA)\n(AdGuard Familiar)",
+    ]
+    sig_counts = [4, 2, 1, 1]
+    sig_colors = [C_ERR, C_OMIT, C_OK, C_ALLOW]
+    y2 = np.arange(len(sig_labels))
+    ax2.barh(y2, sig_counts, height=0.58, color=sig_colors, alpha=0.90)
+    for i, c in enumerate(sig_counts):
+        pct = c / 8.0 * 100.0
+        ax2.text(c + 0.10, y2[i], f"{c}/8 ({fmt_es(pct, 1)} %)", ha="left", va="center",
+                 fontsize=7.8, fontweight="bold", color="#333333")
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels(sig_labels, fontsize=7.5)
+    ax2.set_xlim(0, 5.8)
+    ax2.set_xticks([0, 1, 2, 3, 4, 5])
+    ax2.set_xlabel("Número de perfiles parentales (n = 8)")
+    ax2.set_title("B. Transparencia EDE 17 y huellas SOA", pad=7, fontsize=8.8)
+    ax2.grid(axis="x", linestyle=":", alpha=0.5)
+    ax2.invert_yaxis()
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig13_mecanismos_bloqueo_pdns.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -672,7 +743,8 @@ def main() -> None:
     fig10_vpn_proxies_externos()
     fig11_ooni_chile()
     fig12_indice_confiabilidad_bandas()
-    print("ALL 9 UNIFIED FIGURES GENERATED SUCCESSFULLY!")
+    fig13_mecanismos_bloqueo_pdns()
+    print("ALL 10 UNIFIED FIGURES GENERATED SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

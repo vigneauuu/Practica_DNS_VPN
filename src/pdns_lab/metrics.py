@@ -52,18 +52,16 @@ def interpret_kappa_landis_koch(kappa: float | None) -> str:
 
 
 def interpret_jaccard(jaccard: float | None) -> str:
-    """Umbrales operativos para similitud de Jaccard sobre conjuntos de bloqueos."""
+    """Umbrales operativos de cuatro tramos para similitud de Jaccard sobre conjuntos de bloqueos."""
     if jaccard is None:
         return "indefinido"
     if jaccard < 0.20:
-        return "muy_baja"
-    if jaccard < 0.40:
         return "baja"
-    if jaccard < 0.60:
-        return "moderada"
+    if jaccard < 0.50:
+        return "moderada_baja"
     if jaccard < 0.80:
-        return "alta"
-    return "muy_alta"
+        return "moderada_alta"
+    return "alta"
 
 
 def trust_band(score: float) -> tuple[str, str]:
