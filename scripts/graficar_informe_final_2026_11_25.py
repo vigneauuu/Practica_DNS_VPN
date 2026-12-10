@@ -110,18 +110,18 @@ def fig4_tcp_reclasificado() -> None:
         ax.barh(y, b1, color=C_ALLOW, height=0.68, label="Resolución observada")
         ax.barh(y, b2, left=b1, color=C_BLOCK, height=0.68, label="Bloqueo señalizado (huella verificada)")
         ax.barh(y, b3, left=b1 + b2, color=C_NODATA, height=0.68, label="Indeterminado (sin IPv6 / sin ref.)")
-        ax.barh(y, b4, left=b1 + b2 + b3, color=C_ERR, height=0.68, label="Error de red")
+        ax.barh(y, b4, left=b1 + b2 + b3, color=C_ERR, height=0.68, label="Sin respuesta en ventana (tiempo agotado)")
 
         for i in range(len(order)):
             if b2[i] > 0:
                 ax.text(b1[i] + b2[i] / 2, y[i], f"{b2[i]}", ha="center", va="center",
                         fontsize=7.2, fontweight="bold", color="white")
             if b4[i] > 0:
-                ax.text(152, y[i], f"{b4[i]} err.", ha="left", va="center", fontsize=6.8, color=C_ERR, fontweight="bold")
+                ax.text(152, y[i], f"{b4[i]} s/r", ha="left", va="center", fontsize=6.8, color=C_ERR, fontweight="bold")
 
         ax.set_title(f"Registros {qt} (n = 150 obs./perfil)", pad=6)
         ax.set_xlabel("Observaciones (50 dominios × 3 rondas)")
-        ax.set_xlim(0, 165 if qt == "A" else 160)
+        ax.set_xlim(0, 166 if qt == "A" else 163)
         ax.set_xticks([0, 30, 60, 90, 120, 150])
         ax.grid(axis="x", linestyle=":", alpha=0.5)
 
