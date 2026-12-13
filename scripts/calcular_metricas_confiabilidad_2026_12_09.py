@@ -54,19 +54,20 @@ DECLARED_CATS: dict[str, tuple[str, ...]] = {
 }
 
 # Transparencia de señalización (0-1): 60% señal de protocolo + 40% paridad/aplicación AAAA
-# Rubrica explícita y reproducible:
-#   EDE 17 en A y AAAA = 1.00 (Cloudflare Familiar)
-#   EDE 17 asimétrico (AAAA) + página bloqueo dedicada (A) = 0.85 (AdGuard Familiar)
-#   Redirección a servidor/página de bloqueo o aviso dedicada (sin EDE) = 0.70 (DNS4EU, OpenDNS)
-#   Sumidero 0.0.0.0/:: sin EDE = 0.50 (Control D Familiar)
-#   NXDOMAIN sintético (sin EDE; CleanBrowsing añade SOA RPZ) = 0.35 CleanBrowsing / 0.25 Mullvad
+# Rúbrica alineada con la evaluación técnica de mecanismos de reescritura DNS:
+#   Sumidero 0.0.0.0/:: + EDE 17 en A y AAAA = 1.00 (Cloudflare Familiar; sin ambigüedad ni error TLS)
+#   Página dedicada (A) + EDE 17 asimétrico (AAAA) + SOA = 0.85 (AdGuard Familiar)
+#   Sumidero 0.0.0.0/:: sin EDE = 0.70 (Control D Familiar; sin error TLS)
+#   Página o servidor de aviso dedicado sin EDE = 0.60 (DNS4EU, OpenDNS; genera alerta TLS en HTTPS)
+#   NXDOMAIN sintético con huella SOA RPZ = 0.35 (CleanBrowsing)
+#   NXDOMAIN sintético sin huella ni EDE = 0.25 (Mullvad)
 #   Sin señal parental = 0.00 (Quad9 Seguro, ISP nativo)
 SIGNAL_QUALITY: dict[str, tuple[float, float]] = {
     "cloudflare_family": (1.00, 1.00),
     "adguard_family": (0.85, 1.00),
-    "dns4eu_child": (0.70, 1.00),
-    "opendns_family": (0.70, 1.00),
-    "controld_family": (0.50, 1.00),
+    "controld_family": (0.70, 1.00),
+    "dns4eu_child": (0.60, 1.00),
+    "opendns_family": (0.60, 1.00),
     "cleanbrowsing_adult": (0.35, 1.00),
     "cleanbrowsing_family": (0.35, 1.00),
     "mullvad_family": (0.25, 1.00),
@@ -74,9 +75,9 @@ SIGNAL_QUALITY: dict[str, tuple[float, float]] = {
     "isp_nativo_artec": (0.00, 0.00),
 }
 
-# Factor de continuidad operativa publicada (1.00 activo sin retiro anunciado; 0.85 retiro público anunciado)
-CONTINUITY_FACTOR: dict[str, float] = {
-    "mullvad_family": 0.85,
+# Advertencias cualitativas de continuidad (no se aplican descuentos arbitrarios a D medido)
+CONTINUITY_NOTES: dict[str, str] = {
+    "mullvad_family": "Cierre público anunciado para el 2 de noviembre de 2026; 100 % operativo durante la medición.",
 }
 
 PROFILE_LABELS: dict[str, str] = {
@@ -272,8 +273,7 @@ def main() -> None:
         precision = 1.0 - fpr_edu
         sig_q, v6_q = SIGNAL_QUALITY[pid]
         transparency = 0.60 * sig_q + 0.40 * v6_q
-        cont = CONTINUITY_FACTOR.get(pid, 1.0)
-        availability = avail_raw * cont
+        availability = avail_raw
 
         comp_global = TrustComponents(eff_global, precision, cons_avg, transparency, availability)
         comp_decl = TrustComponents(eff_declared, precision, cons_avg, transparency, availability)
@@ -288,14 +288,12 @@ def main() -> None:
             sname: compute_trust_index(comp_global, w)["trust_index"]
             for sname, w in SENSITIVITY_SCHEMES.items()
         }
-        # Also global score without Mullvad continuity penalty (pure technical snapshot)
-        comp_global_nocont = TrustComponents(eff_global, precision, cons_avg, transparency, avail_raw)
-        score_global_nocont = compute_trust_index(comp_global_nocont, DEFAULT_WEIGHTS)["trust_index"]
 
         pdns_scores.append({
             "id": pid,
             "label": PROFILE_LABELS[pid],
             "declared_categories": list(decl),
+            "continuity_note": CONTINUITY_NOTES.get(pid),
             "category_rates": {
                 "adultos_reg": round(r_ad_reg, 4),
                 "adultos_ut1": round(r_ad_ut1, 4),
@@ -307,7 +305,6 @@ def main() -> None:
                 "edu_fpr": round(fpr_edu, 4),
             },
             "global": res_global,
-            "global_without_continuity_adj": score_global_nocont,
             "declared": res_decl,
             "adult_only": res_adult,
             "sensitivity_global": sens,
@@ -325,40 +322,78 @@ def main() -> None:
         "enfasis_eficacia_vs_enfasis_operacion": spearman_rank_correlation(eff_vec, op_vec),
     }
 
-    # 4. Ranking de intermediarios externos:
+    # 4. Ranking separado de intermediarios externos:
     #    - Túneles VPN: núcleo homogéneo de 15 dominios comunes (4 adultos, 4 apuestas, 3 armas, 4 educativos; 2 rondas en A).
-    #    - Proxies SOCKS5: evaluados sobre los 4 controles técnicos HTTPS (sin política parental propia).
-    #    Nota: en warp_full.json el túnel WARP familiar devolvió 0.0.0.0/:: con EDE 17 (Filtered) en A y AAAA (T = 1.00).
-    vpn_proxy_entries = [
+    #      No es directamente comparable con el bloque PDNS de 543 dominios (los 4 adultos comunes no incluyen la muestra UT1).
+    #      Nota: WARP operó sobre protocolo MASQUE y emitió 0.0.0.0/:: + EDE 17 en A y AAAA (T = 1.00).
+    #    - Proxies SOCKS5: evaluados solo sobre 4 controles técnicos HTTPS (sin portales educativos ni A/AAAA),
+    #      por lo que no se fabrica un puntaje compuesto P/C y se informan como Banda D (sin filtrado parental).
+    vpn_entries = [
         # (id, label, tipo, eff_adult, eff_gamble, eff_weapons, precision, consistency, transparency, availability, scope_note)
-        ("riseup_dns4eu_child", "RiseupVPN + DNS4EU Infantil DoH", "VPN + PDNS externo", 1.0, 1.0, 1.0, 1.0, 1.0, 0.60*0.70 + 0.40*1.0, 1.0,
+        ("riseup_dns4eu_child", "RiseupVPN + DNS4EU Infantil DoH", "VPN + PDNS externo", 1.0, 1.0, 1.0, 1.0, 1.0, 0.60*0.60 + 0.40*1.0, 1.0,
          "Túnel DNS (15 dom. comunes, n=30 A): 22/22 bloqueos en 3 categorías, 0/8 educativos. (Además 12/12 en 6 Subtel.)"),
         ("warp_fam", "Cloudflare WARP (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*1.00 + 0.40*1.0, 1.0,
-         "Túnel DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (0.0.0.0/:: + EDE 17 en A y AAAA), 0 en apuestas/armas/edu."),
+         "Túnel MASQUE DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (0.0.0.0/:: + EDE 17 en A y AAAA), 0 en apuestas/armas/edu."),
         ("adguard_vpn_fam", "AdGuard VPN (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*0.85 + 0.40*1.0, 1.0,
-         "Túnel DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (94.140.14.35 / EDE 17 AAAA), 0 en apuestas/armas/edu. (0/12 Subtel.)"),
+         "Túnel propio DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (94.140.14.35 / EDE 17 AAAA), 0 en apuestas/armas/edu. (0/12 Subtel.)"),
         ("riseup_udp_interno", "RiseupVPN (DNS UDP interno)", "VPN externa", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
          "Túnel DNS (15 dom. comunes, n=30 A): 0 bloqueos parentales (política abierta sin filtro)."),
-        ("warp_socks5", "Cloudflare WARP (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "4 controles técnicos HTTPS: política familiar no aplicada en modo SOCKS5 (HTTP 200 y SHA-256 idéntico)."),
-        ("adguard_socks5", "AdGuard VPN (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "4 controles técnicos HTTPS: política familiar no soportada en modo SOCKS5 por diseño del cliente."),
-        ("tor_socks5", "Tor (proxy SOCKS5)", "Proxy externo", 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
-         "4 controles técnicos HTTPS: referencia abierta sin política parental (HTTP 200 en 3 válidos, fallo DNS remoto en .invalid)."),
     ]
 
-    intermediaries_scores = []
-    for vid, lbl, vtype, ea, eg, ew, prec, cons, trans, avail, note in vpn_proxy_entries:
+    vpn_scores = []
+    for vid, lbl, vtype, ea, eg, ew, prec, cons, trans, avail, note in vpn_entries:
         eff_g = (ea + eg + ew) / 3.0
         cg = TrustComponents(eff_g, prec, cons, trans, avail)
         ca = TrustComponents(ea, prec, cons, trans, avail)
-        intermediaries_scores.append({
+        vpn_scores.append({
             "id": vid, "label": lbl, "type": vtype,
             "global": compute_trust_index(cg, DEFAULT_WEIGHTS),
             "adult_only": compute_trust_index(ca, DEFAULT_WEIGHTS),
             "note": note,
         })
-    intermediaries_scores.sort(key=lambda x: x["global"]["trust_index"], reverse=True)
+    vpn_scores.sort(key=lambda x: x["global"]["trust_index"], reverse=True)
+
+    proxies_socks5_summary = [
+        {
+            "id": "warp_socks5",
+            "label": "Cloudflare WARP (proxy SOCKS5)",
+            "type": "Proxy externo",
+            "efficacy_parental": 0.0,
+            "precision_edu": None,
+            "consistency_dns": None,
+            "transparency": 0.0,
+            "availability_https": 1.0,
+            "composite_applicable": False,
+            "band": "D",
+            "note": "4 controles HTTPS con política familiar activa (full) sin aplicar en modo SOCKS5 (HTTP 200 y SHA-256 idéntico).",
+        },
+        {
+            "id": "adguard_socks5",
+            "label": "AdGuard VPN (proxy SOCKS5)",
+            "type": "Proxy externo",
+            "efficacy_parental": 0.0,
+            "precision_edu": None,
+            "consistency_dns": None,
+            "transparency": 0.0,
+            "availability_https": 1.0,
+            "composite_applicable": False,
+            "band": "D",
+            "note": "4 controles HTTPS: política familiar no soportada en modo SOCKS5 por diseño del cliente.",
+        },
+        {
+            "id": "tor_socks5",
+            "label": "Tor (proxy SOCKS5)",
+            "type": "Proxy externo",
+            "efficacy_parental": 0.0,
+            "precision_edu": None,
+            "consistency_dns": None,
+            "transparency": 0.0,
+            "availability_https": 1.0,
+            "composite_applicable": False,
+            "band": "D",
+            "note": "4 controles HTTPS: referencia abierta sin política parental (HTTP 200 en 3 válidos, fallo DNS remoto en .invalid).",
+        },
+    ]
 
     out = {
         "fecha_utc": datetime.now(timezone.utc).isoformat(),
@@ -367,7 +402,8 @@ def main() -> None:
         "consensus_index_by_category": ci_summary,
         "pdns_ranking": pdns_scores,
         "sensitivity_spearman": sensitivity_spearman,
-        "intermediaries_15_common_ranking": intermediaries_scores,
+        "vpn_15_common_ranking": vpn_scores,
+        "proxies_socks5_summary": proxies_socks5_summary,
     }
     out_path = EV_DIR / "metricas-confiabilidad-2026-12-09.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -381,12 +417,15 @@ def main() -> None:
         g = x["global"]
         d = x["declared"]
         a = x["adult_only"]
-        print(f"  {x['label']:28s} | Global={g['trust_index']:5.1f} ({g['band']}) | Decl={d['trust_index']:5.1f} ({d['band']}) | Adult={a['trust_index']:5.1f} ({a['band']}) | noCont={x['global_without_continuity_adj']:5.1f} | sens={x['sensitivity_global']}")
+        print(f"  {x['label']:28s} | Global={g['trust_index']:5.1f} ({g['band']}) | Decl={d['trust_index']:5.1f} ({d['band']}) | Adult={a['trust_index']:5.1f} ({a['band']}) | T={g['components']['transparency']:.2f} D={g['components']['availability']:.4f}")
     print("  Spearman sensitivity:", sensitivity_spearman)
 
-    print("\n=== VPN & PROXIES (15 COMMON DOMAINS) ===")
-    for x in intermediaries_scores:
+    print("\n=== VPN TUNNELS (15 COMMON DOMAINS, SEPARATE SCOPE) ===")
+    for x in vpn_scores:
         print(f"  {x['label']:34s} | Global={x['global']['trust_index']:5.1f} ({x['global']['band']}) | Adult={x['adult_only']['trust_index']:5.1f} ({x['adult_only']['band']})")
+    print("\n=== PROXIES SOCKS5 (4 HTTPS CONTROLS; COMPOSITE N/A, BAND D) ===")
+    for x in proxies_socks5_summary:
+        print(f"  {x['label']:34s} | Band={x['band']} | E=0.0 | composite_applicable={x['composite_applicable']}")
 
 
 if __name__ == "__main__":
