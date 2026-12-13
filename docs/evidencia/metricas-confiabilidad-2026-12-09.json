@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-13T04:37:29.403757+00:00",
+  "fecha_utc": "2026-12-13T09:08:18.061433+00:00",
   "weights_default": {
     "efficacy": 0.55,
     "precision": 0.15,
@@ -137,48 +137,48 @@
         "edu_fpr": 0.0
       },
       "global": {
-        "trust_index": 97.2,
-        "risk_index": 2.8,
+        "trust_index": 97.8,
+        "risk_index": 2.2,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 0.9921,
           "precision": 1.0,
           "consistency": 1.0,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 0.9995
         }
       },
       "declared": {
-        "trust_index": 97.2,
-        "risk_index": 2.8,
+        "trust_index": 97.8,
+        "risk_index": 2.2,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 0.9921,
           "precision": 1.0,
           "consistency": 1.0,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 0.9995
         }
       },
       "adult_only": {
-        "trust_index": 97.6,
-        "risk_index": 2.4,
+        "trust_index": 98.2,
+        "risk_index": 1.8,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 1.0,
           "precision": 1.0,
           "consistency": 1.0,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 0.9995
         }
       },
       "sensitivity_global": {
-        "equilibrado": 97.2,
-        "enfasis_eficacia": 97.8,
-        "enfasis_operacion": 96.0
+        "equilibrado": 97.8,
+        "enfasis_eficacia": 98.2,
+        "enfasis_operacion": 96.9
       }
     },
     {
@@ -200,48 +200,48 @@
         "edu_fpr": 0.0
       },
       "global": {
-        "trust_index": 67.6,
-        "risk_index": 32.4,
+        "trust_index": 68.2,
+        "risk_index": 31.8,
         "band": "B",
         "band_label": "Moderado-alto (riesgo moderado)",
         "components": {
           "efficacy": 0.4932,
           "precision": 1.0,
           "consistency": 0.9991,
-          "transparency": 0.55,
+          "transparency": 0.61,
           "availability": 1.0
         }
       },
       "declared": {
-        "trust_index": 81.2,
-        "risk_index": 18.8,
+        "trust_index": 81.8,
+        "risk_index": 18.2,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 0.7399,
           "precision": 1.0,
           "consistency": 0.9991,
-          "transparency": 0.55,
+          "transparency": 0.61,
           "availability": 1.0
         }
       },
       "adult_only": {
-        "trust_index": 69.1,
-        "risk_index": 30.9,
+        "trust_index": 69.7,
+        "risk_index": 30.3,
         "band": "B",
         "band_label": "Moderado-alto (riesgo moderado)",
         "components": {
           "efficacy": 0.5194,
           "precision": 1.0,
           "consistency": 0.9991,
-          "transparency": 0.55,
+          "transparency": 0.61,
           "availability": 1.0
         }
       },
       "sensitivity_global": {
-        "equilibrado": 67.6,
-        "enfasis_eficacia": 63.9,
-        "enfasis_operacion": 70.4
+        "equilibrado": 68.2,
+        "enfasis_eficacia": 64.3,
+        "enfasis_operacion": 71.3
       }
     },
     {
@@ -369,68 +369,6 @@
       }
     },
     {
-      "id": "controld_family",
-      "label": "Control D Familiar",
-      "declared_categories": [
-        "adultos"
-      ],
-      "continuity_note": null,
-      "category_rates": {
-        "adultos_reg": 1.0,
-        "adultos_ut1": 0.0078,
-        "adultos_prom": 0.5039,
-        "apuestas_subtel": 0.0238,
-        "apuestas_sb": 0.063,
-        "apuestas_prom": 0.0434,
-        "armas": 0.0,
-        "edu_fpr": 0.0
-      },
-      "global": {
-        "trust_index": 53.2,
-        "risk_index": 46.8,
-        "band": "C",
-        "band_label": "Limitado (riesgo alto)",
-        "components": {
-          "efficacy": 0.1824,
-          "precision": 1.0,
-          "consistency": 1.0,
-          "transparency": 0.82,
-          "availability": 1.0
-        }
-      },
-      "declared": {
-        "trust_index": 70.9,
-        "risk_index": 29.1,
-        "band": "B",
-        "band_label": "Moderado-alto (riesgo moderado)",
-        "components": {
-          "efficacy": 0.5039,
-          "precision": 1.0,
-          "consistency": 1.0,
-          "transparency": 0.82,
-          "availability": 1.0
-        }
-      },
-      "adult_only": {
-        "trust_index": 70.9,
-        "risk_index": 29.1,
-        "band": "B",
-        "band_label": "Moderado-alto (riesgo moderado)",
-        "components": {
-          "efficacy": 0.5039,
-          "precision": 1.0,
-          "consistency": 1.0,
-          "transparency": 0.82,
-          "availability": 1.0
-        }
-      },
-      "sensitivity_global": {
-        "equilibrado": 53.2,
-        "enfasis_eficacia": 45.6,
-        "enfasis_operacion": 60.5
-      }
-    },
-    {
       "id": "opendns_family",
       "label": "OpenDNS FamilyShield",
       "declared_categories": [
@@ -448,48 +386,110 @@
         "edu_fpr": 0.0
       },
       "global": {
-        "trust_index": 53.1,
-        "risk_index": 46.9,
+        "trust_index": 53.7,
+        "risk_index": 46.3,
         "band": "C",
         "band_label": "Limitado (riesgo alto)",
         "components": {
           "efficacy": 0.1913,
           "precision": 1.0,
           "consistency": 0.9982,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 1.0
         }
       },
       "declared": {
-        "trust_index": 73.5,
-        "risk_index": 26.5,
+        "trust_index": 74.1,
+        "risk_index": 25.9,
         "band": "B",
         "band_label": "Moderado-alto (riesgo moderado)",
         "components": {
           "efficacy": 0.562,
           "precision": 1.0,
           "consistency": 0.9982,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 1.0
         }
       },
       "adult_only": {
-        "trust_index": 73.5,
-        "risk_index": 26.5,
+        "trust_index": 74.1,
+        "risk_index": 25.9,
         "band": "B",
         "band_label": "Moderado-alto (riesgo moderado)",
         "components": {
           "efficacy": 0.562,
           "precision": 1.0,
           "consistency": 0.9982,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 1.0
         }
       },
       "sensitivity_global": {
-        "equilibrado": 53.1,
-        "enfasis_eficacia": 45.7,
-        "enfasis_operacion": 60.0
+        "equilibrado": 53.7,
+        "enfasis_eficacia": 46.2,
+        "enfasis_operacion": 60.9
+      }
+    },
+    {
+      "id": "controld_family",
+      "label": "Control D Familiar",
+      "declared_categories": [
+        "adultos"
+      ],
+      "continuity_note": null,
+      "category_rates": {
+        "adultos_reg": 1.0,
+        "adultos_ut1": 0.0078,
+        "adultos_prom": 0.5039,
+        "apuestas_subtel": 0.0238,
+        "apuestas_sb": 0.063,
+        "apuestas_prom": 0.0434,
+        "armas": 0.0,
+        "edu_fpr": 0.0
+      },
+      "global": {
+        "trust_index": 52.0,
+        "risk_index": 48.0,
+        "band": "C",
+        "band_label": "Limitado (riesgo alto)",
+        "components": {
+          "efficacy": 0.1824,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "declared": {
+        "trust_index": 69.7,
+        "risk_index": 30.3,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5039,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "adult_only": {
+        "trust_index": 69.7,
+        "risk_index": 30.3,
+        "band": "B",
+        "band_label": "Moderado-alto (riesgo moderado)",
+        "components": {
+          "efficacy": 0.5039,
+          "precision": 1.0,
+          "consistency": 1.0,
+          "transparency": 0.7,
+          "availability": 1.0
+        }
+      },
+      "sensitivity_global": {
+        "equilibrado": 52.0,
+        "enfasis_eficacia": 44.8,
+        "enfasis_operacion": 58.7
       }
     },
     {
@@ -738,9 +738,9 @@
     }
   ],
   "sensitivity_spearman": {
-    "equilibrado_vs_enfasis_eficacia": 0.9877,
+    "equilibrado_vs_enfasis_eficacia": 1.0,
     "equilibrado_vs_enfasis_operacion": 1.0,
-    "enfasis_eficacia_vs_enfasis_operacion": 0.9877
+    "enfasis_eficacia_vs_enfasis_operacion": 1.0
   },
   "vpn_15_common_ranking": [
     {
@@ -748,28 +748,28 @@
       "label": "RiseupVPN + DNS4EU Infantil DoH",
       "type": "VPN + PDNS externo",
       "global": {
-        "trust_index": 97.6,
-        "risk_index": 2.4,
+        "trust_index": 98.2,
+        "risk_index": 1.8,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 1.0,
           "precision": 1.0,
           "consistency": 1.0,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 1.0
         }
       },
       "adult_only": {
-        "trust_index": 97.6,
-        "risk_index": 2.4,
+        "trust_index": 98.2,
+        "risk_index": 1.8,
         "band": "A",
         "band_label": "Alto (riesgo bajo)",
         "components": {
           "efficacy": 1.0,
           "precision": 1.0,
           "consistency": 1.0,
-          "transparency": 0.76,
+          "transparency": 0.82,
           "availability": 1.0
         }
       },

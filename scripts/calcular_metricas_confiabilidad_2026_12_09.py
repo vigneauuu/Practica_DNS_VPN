@@ -54,23 +54,22 @@ DECLARED_CATS: dict[str, tuple[str, ...]] = {
 }
 
 # Transparencia de señalización (0-1): 60% señal de protocolo + 40% paridad/aplicación AAAA
-# Rúbrica alineada con la evaluación técnica de mecanismos de reescritura DNS:
-#   Sumidero 0.0.0.0/:: + EDE 17 en A y AAAA = 1.00 (Cloudflare Familiar; sin ambigüedad ni error TLS)
+# Rúbrica ordenada por transparencia hacia cliente/auditor:
+#   Sumidero 0.0.0.0/:: + EDE 17 en A y AAAA = 1.00 (Cloudflare Familiar)
 #   Página dedicada (A) + EDE 17 asimétrico (AAAA) + SOA = 0.85 (AdGuard Familiar)
-#   Sumidero 0.0.0.0/:: sin EDE = 0.70 (Control D Familiar; sin error TLS)
-#   Página o servidor de aviso dedicado sin EDE = 0.60 (DNS4EU, OpenDNS; genera alerta TLS en HTTPS)
-#   NXDOMAIN sintético con huella SOA RPZ = 0.35 (CleanBrowsing)
-#   NXDOMAIN sintético sin huella ni EDE = 0.25 (Mullvad)
+#   Página o servidor de aviso dedicado sin EDE = 0.70 (DNS4EU, OpenDNS)
+#   Sumidero silencioso 0.0.0.0/:: sin EDE = 0.50 (Control D Familiar)
+#   NXDOMAIN sintético con huella SOA RPZ = 0.35 (CleanBrowsing en AUTHORITY; Mullvad en ADDITIONAL con categoría)
 #   Sin señal parental = 0.00 (Quad9 Seguro, ISP nativo)
 SIGNAL_QUALITY: dict[str, tuple[float, float]] = {
     "cloudflare_family": (1.00, 1.00),
     "adguard_family": (0.85, 1.00),
-    "controld_family": (0.70, 1.00),
-    "dns4eu_child": (0.60, 1.00),
-    "opendns_family": (0.60, 1.00),
+    "dns4eu_child": (0.70, 1.00),
+    "opendns_family": (0.70, 1.00),
+    "controld_family": (0.50, 1.00),
     "cleanbrowsing_adult": (0.35, 1.00),
     "cleanbrowsing_family": (0.35, 1.00),
-    "mullvad_family": (0.25, 1.00),
+    "mullvad_family": (0.35, 1.00),
     "quad9_secure": (0.00, 0.00),
     "isp_nativo_artec": (0.00, 0.00),
 }
@@ -330,7 +329,7 @@ def main() -> None:
     #      por lo que no se fabrica un puntaje compuesto P/C y se informan como Banda D (sin filtrado parental).
     vpn_entries = [
         # (id, label, tipo, eff_adult, eff_gamble, eff_weapons, precision, consistency, transparency, availability, scope_note)
-        ("riseup_dns4eu_child", "RiseupVPN + DNS4EU Infantil DoH", "VPN + PDNS externo", 1.0, 1.0, 1.0, 1.0, 1.0, 0.60*0.60 + 0.40*1.0, 1.0,
+        ("riseup_dns4eu_child", "RiseupVPN + DNS4EU Infantil DoH", "VPN + PDNS externo", 1.0, 1.0, 1.0, 1.0, 1.0, 0.60*0.70 + 0.40*1.0, 1.0,
          "Túnel DNS (15 dom. comunes, n=30 A): 22/22 bloqueos en 3 categorías, 0/8 educativos. (Además 12/12 en 6 Subtel.)"),
         ("warp_fam", "Cloudflare WARP (túnel familiar)", "VPN externa", 1.0, 0.0, 0.0, 1.0, 1.0, 0.60*1.00 + 0.40*1.0, 1.0,
          "Túnel MASQUE DNS (15 dom. comunes, n=30 A): 8/8 bloqueos adultos (0.0.0.0/:: + EDE 17 en A y AAAA), 0 en apuestas/armas/edu."),

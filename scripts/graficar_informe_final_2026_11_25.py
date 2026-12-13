@@ -542,17 +542,16 @@ def fig10_vpn_proxies_externos() -> None:
 
 
 def fig11_ooni_chile() -> None:
-    """Contraste externo OONI Web Connectivity en Chile (Panel A por dominio; Panel B bloqueo Subtel por ASN)."""
+    """Contraste externo OONI Web Connectivity en Chile (7 ASN, 194 registros recientes)."""
     ev = json.loads((EV_DIR / "ooni-chile-2026-11-25.json").read_text())
-    asn_ev = json.loads((EV_DIR / "ooni-chile-detalle-asn-2026-12-09.json").read_text())
     hits = ev["hits_detail"]
     order_doms = ["juegalo.com", "pornhub.com", "xnxx.com", "xvideos.com"]
     hmap = {h["domain"]: h for h in hits}
     labels = [
-        "juegalo.com\n(Apuestas · Subtel)",
-        "pornhub.com\n(Adulto · UE DSA)",
-        "xnxx.com\n(Adulto · UE DSA)",
-        "xvideos.com\n(Adulto · UE DSA)",
+        "juegalo.com (Apuestas · Subtel)",
+        "pornhub.com (Adulto · UE DSA)",
+        "xnxx.com (Adulto · UE DSA)",
+        "xvideos.com (Adulto · UE DSA)",
     ]
     anom = np.array([hmap[d]["anomalies_sep_nov_2026"] for d in order_doms])
     tot = np.array([hmap[d]["count_sep_nov_2026"] for d in order_doms])
@@ -560,68 +559,30 @@ def fig11_ooni_chile() -> None:
     anom_pct = anom / tot * 100.0
     ok_pct = ok / tot * 100.0
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.25), gridspec_kw={"width_ratios": [1.05, 1.15]})
-
-    # Panel A: By domain
-    y1 = np.arange(len(order_doms))
-    ax1.barh(y1, anom_pct, height=0.56, color=C_OMIT, label="Anomalía reportada en OONI")
-    ax1.barh(y1, ok_pct, left=anom_pct, height=0.56, color=C_ALLOW, label="Sin anomalía (ok)")
+    fig, ax = plt.subplots(figsize=(7.8, 2.55))
+    y = np.arange(len(order_doms))
+    ax.barh(y, anom_pct, height=0.56, color=C_OMIT, label="Anomalía reportada en OONI")
+    ax.barh(y, ok_pct, left=anom_pct, height=0.56, color=C_ALLOW, label="Sin anomalía (ok)")
     for i in range(len(order_doms)):
         if anom_pct[i] >= 14:
-            ax1.text(anom_pct[i] / 2, y1[i], f"{anom[i]}/{tot[i]} ({fmt_es(anom_pct[i], 1)} %)",
-                     ha="center", va="center", color="white", fontweight="bold", fontsize=7.3)
+            ax.text(anom_pct[i] / 2, y[i], f"{anom[i]}/{tot[i]} ({fmt_es(anom_pct[i], 1)} %)",
+                    ha="center", va="center", color="white", fontweight="bold", fontsize=7.6)
         else:
-            ax1.text(anom_pct[i] + 1.5, y1[i], f"{anom[i]} anom.", ha="left", va="center",
-                     color=C_OMIT, fontweight="bold", fontsize=6.7,
-                     bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.88))
+            ax.text(anom_pct[i] + 1.5, y[i], f"{anom[i]} anom.", ha="left", va="center",
+                    color=C_OMIT, fontweight="bold", fontsize=7.0,
+                    bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.88))
         if ok_pct[i] >= 16:
-            ax1.text(anom_pct[i] + ok_pct[i] / 2, y1[i], f"{ok[i]}/{tot[i]}",
-                     ha="center", va="center", color="white", fontweight="bold", fontsize=7.3)
-    ax1.set_yticks(y1)
-    ax1.set_yticklabels(labels, fontsize=7.5)
-    ax1.set_xlim(0, 100)
-    ax1.set_xticks([0, 25, 50, 75, 100])
-    ax1.set_xlabel("Proporción de mediciones OONI (%)")
-    ax1.set_title("A. Agregado nacional por dominio (7 ASN)", pad=7, fontsize=8.6)
-    ax1.grid(axis="x", linestyle=":", alpha=0.5)
-    ax1.invert_yaxis()
-
-    # Panel B: Subtel (juegalo.com) anomaly rate by Chilean ASN + measured AS265675
-    asum = asn_ev["asn_summary"]
-    asn_rows = [
-        ("Telsur (AS14117)", asum["AS14117"]["juegalo_anom"], asum["AS14117"]["juegalo_total"]),
-        ("Mundo (AS27901)", asum["AS27901"]["juegalo_anom"], asum["AS27901"]["juegalo_total"]),
-        ("VTR (AS22047)", asum["AS22047"]["juegalo_anom"], asum["AS22047"]["juegalo_total"]),
-        ("Movistar (AS7418)", asum["AS7418"]["juegalo_anom"], asum["AS7418"]["juegalo_total"]),
-        ("Wircom (AS264827)", asum["AS264827"]["juegalo_anom"], asum["AS264827"]["juegalo_total"]),
-        ("Mevatel (AS272105)", asum["AS272105"]["juegalo_anom"], asum["AS272105"]["juegalo_total"]),
-        ("Entel* (AS27651)", asum["AS27651"]["juegalo_anom"], asum["AS27651"]["juegalo_total"]),
-        ("ISP medido Artec (AS265675)", 0, 42),
-    ]
-    y2 = np.arange(len(asn_rows))
-    a_p = np.array([r[1] / r[2] * 100.0 for r in asn_rows])
-    o_p = 100.0 - a_p
-    ax2.barh(y2, a_p, height=0.62, color=C_OMIT)
-    ax2.barh(y2, o_p, left=a_p, height=0.62, color=C_ALLOW)
-    for i, (lbl, na, nt) in enumerate(asn_rows):
-        pct = na / nt * 100.0
-        tag = f"{na}/{nt} ({fmt_es(pct, 1)} %)" if na > 0 else f"0/{nt} (0,0 %)"
-        if na > 0:
-            ax2.text(min(a_p[i] / 2, 46), y2[i], tag, ha="center", va="center", color="white", fontweight="bold", fontsize=7.0)
-        else:
-            ax2.text(50, y2[i], tag + (" Subtel" if nt == 42 else ""), ha="center", va="center", color="white", fontweight="bold", fontsize=7.0)
-    ax2.set_yticks(y2)
-    ax2.set_yticklabels([r[0] for r in asn_rows], fontsize=7.4)
-    ax2.set_xlim(0, 100)
-    ax2.set_xticks([0, 25, 50, 75, 100])
-    ax2.set_xlabel("Anomalías en apuestas Subtel (%)")
-    ax2.set_title("B. Cumplimiento Subtel por operador en Chile", pad=7, fontsize=8.6)
-    ax2.grid(axis="x", linestyle=":", alpha=0.5)
-    ax2.invert_yaxis()
-
-    handles, leg_labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, leg_labels, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.52, -0.05), fontsize=7.8)
-    fig.tight_layout(rect=[0, 0.05, 1, 1])
+            ax.text(anom_pct[i] + ok_pct[i] / 2, y[i], f"{ok[i]}/{tot[i]} ({fmt_es(ok_pct[i], 1)} %)",
+                    ha="center", va="center", color="white", fontweight="bold", fontsize=7.6)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=8.0)
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Proporción de mediciones OONI Web Connectivity en Chile (%)")
+    ax.grid(axis="x", linestyle=":", alpha=0.5)
+    ax.invert_yaxis()
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.24), ncol=2, frameon=False, fontsize=8.0)
+    fig.tight_layout()
     fig.savefig(FIG_DIR / "fig11_ooni_chile.pdf", bbox_inches="tight")
     plt.close(fig)
 
@@ -758,14 +719,14 @@ def fig13_mecanismos_bloqueo_pdns() -> None:
     ax1.grid(axis="x", linestyle=":", alpha=0.5)
     ax1.invert_yaxis()
 
-    # Panel B: Adopción de EDE 17 (RFC 8914) y huellas SOA/RPZ en capturas
+    # Panel B: Adopción de EDE 17 (RFC 8914) y huellas SOA/RPZ en capturas y DoH
     sig_labels = [
-        "Sin EDE ni huella SOA\n(Control D, OpenDNS, Mullvad, DNS4EU)",
-        "Sin EDE, con huella SOA RPZ\n(CleanBrowsing Adulto y Familiar)",
-        "EDE 17 explícito en A y AAAA\n(Cloudflare Familiar)",
-        "EDE 17 asimétrico (solo AAAA + SOA)\n(AdGuard Familiar)",
+        "Sin EDE ni huella SOA\n(Control D, OpenDNS, DNS4EU)",
+        "Sin EDE, con SOA RPZ\n(CleanBrowsing ×2; Mullvad* en Add.)",
+        "EDE 17 en A y AAAA (0 B texto)\n(Cloudflare Familiar)",
+        "EDE 17 asimétrico AAAA + SOA (0 B)\n(AdGuard Familiar)",
     ]
-    sig_counts = [4, 2, 1, 1]
+    sig_counts = [3, 3, 1, 1]
     sig_colors = [C_ERR, C_OMIT, C_OK, C_ALLOW]
     y2 = np.arange(len(sig_labels))
     ax2.barh(y2, sig_counts, height=0.58, color=sig_colors, alpha=0.90)
@@ -774,9 +735,9 @@ def fig13_mecanismos_bloqueo_pdns() -> None:
         ax2.text(c + 0.10, y2[i], f"{c}/8 ({fmt_es(pct, 1)} %)", ha="left", va="center",
                  fontsize=7.8, fontweight="bold", color="#333333")
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(sig_labels, fontsize=7.5)
-    ax2.set_xlim(0, 5.8)
-    ax2.set_xticks([0, 1, 2, 3, 4, 5])
+    ax2.set_yticklabels(sig_labels, fontsize=7.4)
+    ax2.set_xlim(0, 4.8)
+    ax2.set_xticks([0, 1, 2, 3, 4])
     ax2.set_xlabel("Número de perfiles parentales (n = 8)")
     ax2.set_title("B. Transparencia EDE 17 y huellas SOA", pad=7, fontsize=8.8)
     ax2.grid(axis="x", linestyle=":", alpha=0.5)
@@ -799,10 +760,10 @@ def fig14_captura_patrones_dns() -> None:
             "Trama #5 (124 B) · TCP/53 · TxID 0xe52f · pornhub.com (A)",
             "#1B9E77", "#ECFDF5",
             [
-                ("Encabezado:", "Flags 0x8180 (NOERROR) · Ans: 1 · Auth: 0 · Add: 1", "#111827"),
+                ("Encabezado:", "Flags 0x8180 (NOERROR, AA=0, RA=1) · Ans:1 Auth:0 Add:1", "#111827"),
                 ("Answer RR:", "pornhub.com  IN A  66.254.114.41  (TTL 14.400 s)", "#065F46"),
-                ("Authority:", "(vacía; resolución autoritativa normal)", "#4B5563"),
-                ("OPT / EDE:", "EDNS(0) sin opción EDE (sin señal de filtrado)", "#4B5563"),
+                ("Authority:", "(vacía; respuesta recursiva ordinaria)", "#4B5563"),
+                ("OPT / EDE:", "EDNS(0) · sin opción EDE", "#4B5563"),
             ],
         ),
         (
@@ -810,10 +771,10 @@ def fig14_captura_patrones_dns() -> None:
             "Trama #15 (130 B) · TCP/53 · TxID 0xc857 · pornhub.com (A)",
             "#6A3D9A", "#F5F3FF",
             [
-                ("Encabezado:", "Flags 0x8180 (NOERROR) · Ans: 1 · Auth: 0 · Add: 1", "#111827"),
-                ("Answer RR:", "pornhub.com  IN A  0.0.0.0  (TTL 60 s; :: en AAAA)", "#5B21B6"),
-                ("Authority:", "(vacía; corte limpio sin alerta TLS de página)", "#4B5563"),
-                ("OPT / EDE:", "Code 15 = EDE 17 (Filtered) · Len 2 B · EXTRA-TEXT: 0 B", "#991B1B"),
+                ("Encabezado:", "Flags 0x8180 (NOERROR, AA=0, RA=1) · Ans:1 Auth:0 Add:1", "#111827"),
+                ("Answer RR:", "pornhub.com  IN A  0.0.0.0  (TTL 60 s)", "#5B21B6"),
+                ("Authority:", "(vacía)", "#4B5563"),
+                ("OPT / EDE:", "EDNS0 Opt 15: EDE 17 · Len 2 B · EXTRA-TEXT: 0 B", "#991B1B"),
             ],
         ),
         (
@@ -821,10 +782,10 @@ def fig14_captura_patrones_dns() -> None:
             "Trama #46 (195 B) · TCP/53 · TxID 0x3429 · pornhub.com (AAAA)",
             "#2B6CB0", "#EFF6FF",
             [
-                ("Encabezado:", "Flags 0x8180 (NOERROR) · Ans: 0 (NODATA) · Auth: 1", "#111827"),
-                ("Answer RR:", "(vacía en AAAA; en A devuelve página 94.140.14.35)", "#1E40AF"),
+                ("Encabezado:", "Flags 0x8180 (NOERROR, NODATA) · Ans:0 Auth:1 Add:1", "#111827"),
+                ("Answer RR:", "(vacía)", "#4B5563"),
                 ("Authority:", "SOA fake-for-negative-caching.adguard.com (TTL 3.600 s)", "#1E3A8A"),
-                ("OPT / EDE:", "Code 15 = EDE 17 (Filtered) · Len 2 B · EXTRA-TEXT: 0 B", "#991B1B"),
+                ("OPT / EDE:", "EDNS0 Opt 15: EDE 17 · Len 2 B · EXTRA-TEXT: 0 B", "#991B1B"),
             ],
         ),
         (
@@ -832,10 +793,10 @@ def fig14_captura_patrones_dns() -> None:
             "Trama #57 (182 B) · TCP/53 · TxID 0xafdf · pornhub.com (A)",
             "#D95F02", "#FFF7ED",
             [
-                ("Encabezado:", "Flags 0x8183 (RCODE 3: NXDOMAIN) · Ans: 0 · Auth: 1", "#9A3412"),
-                ("Answer RR:", "(vacía; indistinguible de inexistencia sin referencia)", "#4B5563"),
+                ("Encabezado:", "Flags 0x8183 (RCODE 3: NXDOMAIN) · Ans:0 Auth:1 Add:1", "#9A3412"),
+                ("Answer RR:", "(vacía)", "#4B5563"),
                 ("Authority:", "SOA cleanbrowsing.rpz.noc.org (TTL 3.600 s)", "#9A3412"),
-                ("OPT / EDE:", "EDNS(0) sin opción EDE (sin código 17 ni categoría)", "#991B1B"),
+                ("OPT / EDE:", "EDNS(0) · sin opción EDE", "#991B1B"),
             ],
         ),
     ]
@@ -871,7 +832,7 @@ def fig15_captura_udp_tcp_pcap() -> None:
     lista de tramas DNS y línea temporal mostrando 10,5 s sin retorno en UDP/53 hacia 1.1.1.3 frente a 4,6 ms en TCP/53."""
     from matplotlib.patches import FancyBboxPatch
 
-    fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(9.6, 4.15), gridspec_kw={"height_ratios": [1.55, 1.0]})
+    fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(9.6, 3.85), gridspec_kw={"height_ratios": [1.70, 0.85]})
 
     # Top panel: Crisp Wireshark-style packet table directly from the .pcapng capture
     ax_top.set_xlim(0, 100)
@@ -891,7 +852,7 @@ def fig15_captura_udp_tcp_pcap() -> None:
         ("#2", "0,004", "1.1.1.1 → 192.168.100.67", "UDP/53", "Resp. 0x234c  NOERROR  A 66.254.114.41  (3,8 ms)", "#ECFDF5", "#065F46"),
         ("#3", "0,006", "192.168.100.67 → 143.255.106.238", "UDP/53", "Query 0x02d1  A juegalo.com  OPT  (ISP nativo CL)", "#F9FAFB", "#111827"),
         ("#4", "0,009", "143.255.106.238 → 192.168.100.67", "UDP/53", "Resp. 0x02d1  NOERROR  A 104.21.6.117, 172.67.134.209 (3,1 ms)", "#ECFDF5", "#065F46"),
-        ("#5", "0,010", "192.168.100.67 → 1.1.1.3", "UDP/53", "Query 0xd7a0  A pornhub.com  → SIN PAQUETE DE RETORNO (10,5 s)", "#FEF2F2", "#991B1B"),
+        ("#5", "0,010", "192.168.100.67 → 1.1.1.3", "UDP/53", "Query 0xd7a0  A pornhub.com  OPT → SIN RETORNO (10,50 s)", "#FEF2F2", "#991B1B"),
         ("#9", "10,518", "192.168.100.67 → 1.1.1.3", "TCP/53", "Query 0x23ae  A pornhub.com  OPT  (tras handshake TCP #6–#8)", "#F9FAFB", "#111827"),
         ("#10", "10,523", "1.1.1.3 → 192.168.100.67", "TCP/53", "Resp. 0x23ae  NOERROR  A 0.0.0.0 + EDE 17 (Filtered) (4,6 ms)", "#F5F3FF", "#5B21B6"),
     ]
@@ -906,8 +867,8 @@ def fig15_captura_udp_tcp_pcap() -> None:
         ax_top.text(45, yb + 0.48, pr, fontsize=6.8, family="monospace", fontweight="bold", color=fg, va="center")
         ax_top.text(54, yb + 0.48, info, fontsize=6.5, family="monospace", fontweight=fw, color=fg, va="center")
 
-    # Bottom panel: Timeline visualizing the 10.5s silent gap (>4x the 2.5s timeout)
-    ax_bot.set_title("B. Línea temporal del silencio en UDP/53 frente al límite de espera (2,5 s) y la respuesta inmediata por TCP/53",
+    # Bottom panel: Compact timeline visualizing the 10.50s silent gap (>4x the 2.5s timeout)
+    ax_bot.set_title("B. Línea temporal del silencio en UDP/53 frente al límite de espera (2,5 s) y respuesta TCP/53",
                      loc="left", fontsize=8.3, fontweight="bold", pad=5, color="#1F2937")
     ax_bot.axvspan(0.01, 2.51, color="#FEF3C7", alpha=0.65, label="Ventana de espera configurada (2,5 s)")
     ax_bot.axvspan(2.51, 10.518, color="#FEE2E2", alpha=0.55, label="Espera adicional sin retorno tardío (8,0 s extra)")
@@ -916,22 +877,22 @@ def fig15_captura_udp_tcp_pcap() -> None:
     ax_bot.axvline(10.518, color="#5B21B6", linewidth=1.6, linestyle="-")
 
     ax_bot.annotate("Tramas #1–#4 (UDP OK)\n+ #5 UDP → 1.1.1.3",
-                    xy=(0.05, 0.72), xytext=(0.32, 0.72), fontsize=6.5, fontweight="bold", color="#111827",
+                    xy=(0.05, 0.70), xytext=(0.30, 0.68), fontsize=6.4, fontweight="bold", color="#111827",
                     arrowprops=dict(arrowstyle="->", color="#374151", lw=0.9))
-    ax_bot.text(6.15, 0.52, "10,50 s de silencio absoluto (>4× límite de 2,5 s)\nCero datagramas UDP de retorno desde 1.1.1.3",
-                ha="center", va="center", fontsize=7.3, fontweight="bold", color="#991B1B",
-                bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#DC2626", linewidth=0.9))
-    ax_bot.annotate("Tramas #9–#10\nTCP/53 → 1.1.1.3\n0.0.0.0 + EDE 17\n(4,6 ms)",
-                    xy=(10.518, 0.50), xytext=(9.32, 0.16), fontsize=6.6, fontweight="bold", color="#5B21B6",
+    ax_bot.text(6.05, 0.52, "10,50 s de silencio absoluto (>4× límite de 2,5 s)\nCero datagramas UDP de retorno desde 1.1.1.3",
+                ha="center", va="center", fontsize=7.2, fontweight="bold", color="#991B1B",
+                bbox=dict(boxstyle="round,pad=0.30", facecolor="white", edgecolor="#DC2626", linewidth=0.9))
+    ax_bot.annotate("Tramas #9–#10 TCP/53\n0.0.0.0 + EDE 17 (4,6 ms)",
+                    xy=(10.518, 0.50), xytext=(9.15, 0.16), fontsize=6.5, fontweight="bold", color="#5B21B6",
                     ha="center", arrowprops=dict(arrowstyle="->", color="#5B21B6", lw=1.0))
 
-    ax_bot.set_xlim(-0.2, 11.2)
+    ax_bot.set_xlim(-0.2, 11.1)
     ax_bot.set_ylim(0, 1.05)
     ax_bot.set_yticks([])
-    ax_bot.set_xticks([0, 2.5, 5.0, 7.5, 10.0, 10.5])
-    ax_bot.set_xticklabels(["0,0 s", "2,5 s\n(límite)", "5,0 s", "7,5 s", "10,0 s", "10,5 s"])
-    ax_bot.set_xlabel("Tiempo transcurrido desde el inicio de la captura (s)", labelpad=4)
-    ax_bot.legend(loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.50, -0.48), fontsize=7.3)
+    ax_bot.set_xticks([0, 2.5, 5.0, 7.5, 10.5])
+    ax_bot.set_xticklabels(["0,0 s", "2,5 s (límite)", "5,0 s", "7,5 s", "10,5 s"])
+    ax_bot.set_xlabel("Tiempo transcurrido desde el inicio de la captura (s)", labelpad=3)
+    ax_bot.legend(loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.50, -0.52), fontsize=7.3)
     for sp in ("top", "right", "left"):
         ax_bot.spines[sp].set_visible(False)
 
