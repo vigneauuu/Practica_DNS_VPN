@@ -1,0 +1,1421 @@
+{
+  "experiment_id": "replica-rojas-2026-12-13",
+  "date_local": "2026-12-13",
+  "scope_note": "Ensayo complementario independiente separado del conjunto principal de 543 dominios, el inventario de 2.000 candidatos y todas las métricas del informe.",
+  "source_repository": {
+    "url": "https://github.com/Delaphont/Magistertest",
+    "commit_sha": "03de0b429f396e09f2a011bf6a4e9f7d3e83149d",
+    "commit_date_utc": "2025-06-06T15:47:59Z",
+    "files_examined": [
+      "dnstest.py",
+      "lo.py",
+      "dns_filter_test_results.csv"
+    ],
+    "distinction_note": "Las 9 URL educativas proceden de dns_filter_test_results.csv (39 EDU_SITES y 3 ADULT_SITES evaluados con requests.get en dnstest.py), diferenciado del conjunto agregado de 1.427 sitios del artículo IEEE Access (2025)."
+  },
+  "dns_layer": {
+    "started_utc": "2026-12-13T22:00:26.853532+00:00",
+    "finished_utc": "2026-12-13T22:07:42.892110+00:00",
+    "rounds": 3,
+    "qtypes": [
+      "A",
+      "AAAA"
+    ],
+    "retries": 0,
+    "total_queries_all_profiles_and_controls": 2304,
+    "query_breakdown_by_group": {
+      "control_adulto_rojas": 432,
+      "control_nxdomain": 144,
+      "control_positivo": 144,
+      "rojas_edu_apex_check": 288,
+      "rojas_edu_blocked": 1296
+    },
+    "domains_by_group": {
+      "rojas_edu_blocked_9": [
+        "www.columbia.edu",
+        "www.uchicago.edu",
+        "www.berkeley.edu",
+        "ethz.ch",
+        "www.futurelearn.com",
+        "alison.com",
+        "www.noaa.gov",
+        "www.jstor.org",
+        "www.loc.gov"
+      ],
+      "rojas_edu_apex_check_2": [
+        "columbia.edu",
+        "uchicago.edu"
+      ],
+      "control_adulto_rojas_3": [
+        "pornhub.com",
+        "xvideos.com",
+        "xnxx.com"
+      ],
+      "control_positivo_1": [
+        "example.com"
+      ],
+      "control_nxdomain_1": [
+        "no-existe-pdns-lab.invalid"
+      ]
+    },
+    "rojas_original_pdns_verified_5": [
+      "CleanBrowsing (185.228.168.10 Adulto / 185.228.168.168 Familiar)",
+      "SafeSurfer (104.197.28.121)",
+      "Cloudflare Family (1.1.1.3)",
+      "OpenDNS FamilyShield (208.67.222.123)",
+      "AdGuard Family (94.140.14.15)"
+    ],
+    "rojas_original_pdns_excluded_1": {
+      "provider": "NextDNS (45.90.28.0)",
+      "reason": "Sin cuenta privada vinculada a la IP de prueba, devolvió 0/9 bloqueos en los controles adultos (pornhub.com, xvideos.com, xnxx.com); no replica la configuración con cuenta del estudio original."
+    },
+    "aaaa_active_among_9_edu": [
+      "www.uchicago.edu",
+      "ethz.ch",
+      "alison.com",
+      "www.noaa.gov",
+      "www.loc.gov"
+    ],
+    "aaaa_absent_in_reference_among_9_edu": [
+      "www.columbia.edu",
+      "www.berkeley.edu",
+      "www.futurelearn.com",
+      "www.jstor.org"
+    ],
+    "profiles": {
+      "adguard_family_doh": {
+        "provider": "AdGuard DNS",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://family.adguard-dns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 54.0,
+        "edu_non_noerror_events": []
+      },
+      "adguard_family_tcp": {
+        "provider": "AdGuard DNS",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "94.140.14.15",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 106.2,
+        "edu_non_noerror_events": []
+      },
+      "adguard_unfiltered_doh": {
+        "provider": "AdGuard DNS",
+        "role": "reference",
+        "transport": "doh_http2",
+        "endpoint": "https://unfiltered.adguard-dns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 54.7,
+        "edu_non_noerror_events": []
+      },
+      "adguard_unfiltered_tcp": {
+        "provider": "AdGuard DNS",
+        "role": "reference",
+        "transport": "tcp",
+        "endpoint": "94.140.14.140",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 107.5,
+        "edu_non_noerror_events": []
+      },
+      "cleanbrowsing_adult_doh": {
+        "provider": "CleanBrowsing",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://doh.cleanbrowsing.org/doh/adult-filter/",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 57.3,
+        "edu_non_noerror_events": []
+      },
+      "cleanbrowsing_adult_tcp": {
+        "provider": "CleanBrowsing",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "185.228.168.10",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 103.5,
+        "edu_non_noerror_events": []
+      },
+      "cleanbrowsing_family_doh": {
+        "provider": "CleanBrowsing",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://doh.cleanbrowsing.org/doh/family-filter/",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 54.8,
+        "edu_non_noerror_events": []
+      },
+      "cleanbrowsing_family_tcp": {
+        "provider": "CleanBrowsing",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "185.228.168.168",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 103.2,
+        "edu_non_noerror_events": []
+      },
+      "cloudflare_family_doh": {
+        "provider": "Cloudflare",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://family.cloudflare-dns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 14.8,
+        "edu_non_noerror_events": []
+      },
+      "cloudflare_family_tcp": {
+        "provider": "Cloudflare",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "1.1.1.3",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 12.8,
+        "edu_non_noerror_events": []
+      },
+      "cloudflare_standard_doh": {
+        "provider": "Cloudflare",
+        "role": "reference",
+        "transport": "doh_http2",
+        "endpoint": "https://cloudflare-dns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 11.6,
+        "edu_non_noerror_events": []
+      },
+      "cloudflare_standard_tcp": {
+        "provider": "Cloudflare",
+        "role": "reference",
+        "transport": "tcp",
+        "endpoint": "1.1.1.1",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 11.5,
+        "edu_non_noerror_events": []
+      },
+      "dns4eu_child_doh": {
+        "provider": "DNS4EU",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://child.joindns4.eu/dns-query",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 479.3,
+        "edu_non_noerror_events": []
+      },
+      "dns4eu_unfiltered_doh": {
+        "provider": "DNS4EU",
+        "role": "reference",
+        "transport": "doh_http2",
+        "endpoint": "https://unfiltered.joindns4.eu/dns-query",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 474.4,
+        "edu_non_noerror_events": []
+      },
+      "google_public_tcp": {
+        "provider": "Google Public DNS",
+        "role": "reference",
+        "transport": "tcp",
+        "endpoint": "8.8.8.8",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 26,
+          "error_red": 1
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 8,
+          "error_red": 1
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 62.2,
+        "edu_non_noerror_events": [
+          {
+            "round": 3,
+            "domain": "ethz.ch",
+            "qtype": "A",
+            "rcode": null,
+            "error": "Timeout"
+          }
+        ]
+      },
+      "isp_nativo_udp": {
+        "provider": "ISP nativo Chile (AS265675)",
+        "role": "reference",
+        "transport": "udp",
+        "endpoint": "143.255.106.238",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 7.3,
+        "edu_non_noerror_events": []
+      },
+      "mullvad_family_doh": {
+        "provider": "Mullvad DNS",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://family.dns.mullvad.net/dns-query",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "indeterminado": 1,
+          "resolucion_observada": 26
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "indeterminado": 1,
+          "resolucion_observada": 5
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 132.8,
+        "edu_non_noerror_events": [
+          {
+            "round": 1,
+            "domain": "www.columbia.edu",
+            "qtype": "A",
+            "rcode": "SERVFAIL",
+            "error": null
+          },
+          {
+            "round": 1,
+            "domain": "www.columbia.edu",
+            "qtype": "AAAA",
+            "rcode": "SERVFAIL",
+            "error": null
+          },
+          {
+            "round": 1,
+            "domain": "columbia.edu",
+            "qtype": "A",
+            "rcode": "SERVFAIL",
+            "error": null
+          },
+          {
+            "round": 1,
+            "domain": "columbia.edu",
+            "qtype": "AAAA",
+            "rcode": "SERVFAIL",
+            "error": null
+          }
+        ]
+      },
+      "mullvad_open_doh": {
+        "provider": "Mullvad DNS",
+        "role": "reference",
+        "transport": "doh_http2",
+        "endpoint": "https://dns.mullvad.net/dns-query",
+        "in_rojas_dnstest": false,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 131.9,
+        "edu_non_noerror_events": []
+      },
+      "nextdns_public_tcp": {
+        "provider": "NextDNS (IP pública sin cuenta)",
+        "role": "parental_rojas_ip",
+        "transport": "tcp",
+        "endpoint": "45.90.28.0",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 106.1,
+        "edu_non_noerror_events": []
+      },
+      "opendns_family_doh": {
+        "provider": "Cisco OpenDNS",
+        "role": "parental",
+        "transport": "doh_http2",
+        "endpoint": "https://doh.familyshield.opendns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 148.7,
+        "edu_non_noerror_events": []
+      },
+      "opendns_family_tcp": {
+        "provider": "Cisco OpenDNS",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "208.67.222.123",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "bloqueo_senalizado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 224.2,
+        "edu_non_noerror_events": []
+      },
+      "opendns_standard_doh": {
+        "provider": "Cisco OpenDNS",
+        "role": "reference",
+        "transport": "doh_http2",
+        "endpoint": "https://doh.opendns.com/dns-query",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 63.9,
+        "edu_non_noerror_events": []
+      },
+      "opendns_standard_tcp": {
+        "provider": "Cisco OpenDNS",
+        "role": "reference",
+        "transport": "tcp",
+        "endpoint": "208.67.222.222",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "resolucion_observada": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 223.1,
+        "edu_non_noerror_events": []
+      },
+      "safesurfer_tcp": {
+        "provider": "SafeSurfer",
+        "role": "parental",
+        "transport": "tcp",
+        "endpoint": "104.197.28.121",
+        "in_rojas_dnstest": true,
+        "queries_total": 96,
+        "rojas_edu_9_A": {
+          "resolucion_observada": 27
+        },
+        "rojas_edu_9_AAAA": {
+          "indeterminado": 12,
+          "resolucion_observada": 15
+        },
+        "apex_2_A": {
+          "resolucion_observada": 6
+        },
+        "adult_controls_3_A": {
+          "bloqueo_senalizado": 9
+        },
+        "adult_controls_3_AAAA": {
+          "indeterminado": 9
+        },
+        "control_example_A": {
+          "resolucion_observada": 3
+        },
+        "control_invalid_A": {
+          "indeterminado": 3
+        },
+        "median_rtt_ms_edu9_A": 302.3,
+        "edu_non_noerror_events": []
+      }
+    },
+    "raw_local_file": "results/replica-rojas-2026-12-13/dns_replica_raw.jsonl",
+    "raw_local_sha256": "fcc73404dee17b67fc19b05e7a4aab21bfc7585b98b8b8e1a356695dc28cf869"
+  },
+  "pcap_evidence": {
+    "path": "docs/evidencia/pcaps/replica_rojas_tcp53_2026_12_13.pcapng",
+    "size_bytes": 45984,
+    "sha256": "4c0f2caea4afb538514ab99f9bb0aff0408d4efd52647013649740c19919040f",
+    "total_frames": 379,
+    "dns_response_frames": 36,
+    "captured_domains": [
+      "www.columbia.edu",
+      "www.uchicago.edu",
+      "pornhub.com"
+    ],
+    "captured_resolvers": [
+      "1.1.1.1",
+      "1.1.1.3",
+      "94.140.14.140",
+      "94.140.14.15",
+      "208.67.222.123",
+      "185.228.168.10"
+    ],
+    "privacy_check": "Solo tráfico TCP/53 y DNS hacia los seis resolutores evaluados y los tres dominios del ensayo; sin tráfico ajeno ni metadatos de usuario."
+  },
+  "http_tls_layer_open_connection": {
+    "started_utc": "2026-12-13T22:08:23.593190+00:00",
+    "finished_utc": "2026-12-13T22:08:48.280097+00:00",
+    "requests_version": "2.34.2",
+    "network_context": "Enlace residencial abierto sin filtro PDNS parental activo (ISP AS265675).",
+    "rojas_edu_9_non_2xx_with_requests_default": 5,
+    "rojas_edu_9_non_2xx_urls": [
+      {
+        "url": "https://www.columbia.edu",
+        "status_code": 403
+      },
+      {
+        "url": "https://ethz.ch/en.html",
+        "status_code": 404
+      },
+      {
+        "url": "https://www.futurelearn.com",
+        "status_code": 403
+      },
+      {
+        "url": "https://alison.com",
+        "status_code": 403
+      },
+      {
+        "url": "https://www.jstor.org",
+        "status_code": 429
+      }
+    ],
+    "all_9_tls_valid": true,
+    "urls": [
+      {
+        "url": "https://www.columbia.edu",
+        "domain": "www.columbia.edu",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": true,
+        "requests_default_r1": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 55.4,
+          "server_headers": {
+            "server": "cloudflare",
+            "cf-mitigated": "challenge"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 44.6
+        },
+        "browser_ua_check": {
+          "status_code": 403,
+          "error": null,
+          "title": "Just a moment...",
+          "elapsed_ms": 47.9
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.columbia.edu",
+          "subject_org": null,
+          "issuer_org": "Google Trust Services",
+          "not_after": "Mar  2 06:39:17 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.uchicago.edu",
+        "domain": "www.uchicago.edu",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": true,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 793.9,
+          "server_headers": {
+            "x-cache": "CONFIG_NOCACHE"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 836.3
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "The University of Chicago",
+          "elapsed_ms": 696.1
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.uchicago.edu",
+          "subject_org": null,
+          "issuer_org": "DigiCert Inc",
+          "not_after": "Feb 28 23:59:59 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.berkeley.edu",
+        "domain": "www.berkeley.edu",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 110.7,
+          "server_headers": {
+            "server": "cloudflare",
+            "x-cache": "HIT: 2"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 54.9
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "University of California, Berkeley: Home",
+          "elapsed_ms": 73.1
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.berkeley.edu",
+          "subject_org": null,
+          "issuer_org": "Google Trust Services",
+          "not_after": "Feb  9 01:37:25 2027 GMT"
+        }
+      },
+      {
+        "url": "https://ethz.ch/en.html",
+        "domain": "ethz.ch",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 404,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 404)",
+          "elapsed_ms": 713.9,
+          "server_headers": {
+            "server": "Varnish"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 404,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 404)",
+          "elapsed_ms": 711.3
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "ETH Zurich - Homepage | ETH Zurich",
+          "elapsed_ms": 945.5
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "ethz.ch",
+          "subject_org": null,
+          "issuer_org": "Let's Encrypt",
+          "not_after": "Jan 21 17:40:00 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.futurelearn.com",
+        "domain": "www.futurelearn.com",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 42.3,
+          "server_headers": {
+            "server": "cloudflare",
+            "cf-mitigated": "challenge"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 35.7
+        },
+        "browser_ua_check": {
+          "status_code": 403,
+          "error": null,
+          "title": "Just a moment...",
+          "elapsed_ms": 37.1
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "futurelearn.com",
+          "subject_org": null,
+          "issuer_org": "Google Trust Services",
+          "not_after": "Mar  3 16:25:35 2027 GMT"
+        }
+      },
+      {
+        "url": "https://alison.com",
+        "domain": "alison.com",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 37.0,
+          "server_headers": {
+            "server": "cloudflare"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 33.2
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Alison | Cursos en línea gratis y Aprendizaje en línea",
+          "elapsed_ms": 861.8
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "*.alison.com",
+          "subject_org": null,
+          "issuer_org": "GoDaddy.com, Inc.",
+          "not_after": "Apr  5 10:35:00 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.noaa.gov",
+        "domain": "www.noaa.gov",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 327.5,
+          "server_headers": {
+            "server": "Apache",
+            "via": "1.1 25407571e06b712295c6e1230888ab84.cloudfront.net (CloudFront)",
+            "x-cache": "Hit from cloudfront"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 336.9
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "National Oceanic and Atmospheric Administration Home",
+          "elapsed_ms": 351.5
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.noaa.gov",
+          "subject_org": null,
+          "issuer_org": "Amazon",
+          "not_after": "Apr  8 23:59:59 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.jstor.org",
+        "domain": "www.jstor.org",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 429,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 429)",
+          "elapsed_ms": 48.2,
+          "server_headers": {
+            "server": "Varnish",
+            "via": "1.1 varnish",
+            "x-cache": "MISS"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 429,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 429)",
+          "elapsed_ms": 32.3
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Client Challenge",
+          "elapsed_ms": 52.5
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "jstor.org",
+          "subject_org": "Ithaka Harbors, Inc.",
+          "issuer_org": "GlobalSign nv-sa",
+          "not_after": "Feb  1 19:47:36 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.loc.gov",
+        "domain": "www.loc.gov",
+        "group": "rojas_edu_blocked",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 40.6,
+          "server_headers": {
+            "server": "cloudflare"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 35.9
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Home | Library of Congress",
+          "elapsed_ms": 62.7
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.loc.gov",
+          "subject_org": null,
+          "issuer_org": "Google Trust Services",
+          "not_after": "Mar  8 10:43:28 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.harvard.edu",
+        "domain": "www.harvard.edu",
+        "group": "rojas_edu_ok_muestra",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 38.6,
+          "server_headers": {
+            "server": "nginx",
+            "x-cache": "HIT"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 45.8
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Harvard University",
+          "elapsed_ms": 46.8
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "harvard.edu",
+          "subject_org": null,
+          "issuer_org": "Let's Encrypt",
+          "not_after": "Feb  9 03:44:24 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.mit.edu",
+        "domain": "www.mit.edu",
+        "group": "rojas_edu_ok_muestra",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 48.3,
+          "server_headers": {
+            "server": "Apache"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 53.0
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "MIT - Massachusetts Institute of Technology",
+          "elapsed_ms": 52.5
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.2",
+          "subject_cn": "web.mit.edu",
+          "subject_org": "Massachusetts Institute Of Technology",
+          "issuer_org": "DigiCert Inc",
+          "not_after": "Apr  1 23:59:59 2027 GMT"
+        }
+      },
+      {
+        "url": "https://www.stanford.edu",
+        "domain": "www.stanford.edu",
+        "group": "rojas_edu_ok_muestra",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 167.9,
+          "server_headers": {
+            "server": "Netlify"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 403,
+          "error": null,
+          "rojas_dnstest_label": "Blocked (HTTP 403)",
+          "elapsed_ms": 177.5
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Stanford University",
+          "elapsed_ms": 930.8
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "www.stanford.edu",
+          "subject_org": null,
+          "issuer_org": "Let's Encrypt",
+          "not_after": "Jan 21 12:33:42 2027 GMT"
+        }
+      },
+      {
+        "url": "https://example.com",
+        "domain": "example.com",
+        "group": "control_positivo",
+        "named_in_ieee_access_p186529": false,
+        "requests_default_r1": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 93.0,
+          "server_headers": {
+            "server": "cloudflare"
+          }
+        },
+        "requests_default_r2": {
+          "status_code": 200,
+          "error": null,
+          "rojas_dnstest_label": "OK",
+          "elapsed_ms": 90.8
+        },
+        "browser_ua_check": {
+          "status_code": 200,
+          "error": null,
+          "title": "Example Domain",
+          "elapsed_ms": 101.4
+        },
+        "tls_check": {
+          "ok": true,
+          "tls_version": "TLSv1.3",
+          "subject_cn": "example.com",
+          "subject_org": null,
+          "issuer_org": "SSL Corporation",
+          "not_after": "Feb 22 23:53:08 2027 GMT"
+        }
+      }
+    ],
+    "raw_local_file": "results/replica-rojas-2026-12-13/http_tls_replica_2026_12_13.json",
+    "raw_local_sha256": "c33ed967ee97838642ea399278b457e0fd3df060f57448d9b9d9caee0277d255"
+  },
+  "scripts": [
+    "scripts/replicar_casos_rojas_dns_2026_12_13.py",
+    "scripts/replicar_casos_rojas_http_2026_12_13.py"
+  ]
+}
