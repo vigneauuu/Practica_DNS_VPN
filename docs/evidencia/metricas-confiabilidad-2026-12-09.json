@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-13T09:08:18.061433+00:00",
+  "fecha_utc": "2026-12-13T18:36:57.149362+00:00",
   "weights_default": {
     "efficacy": 0.55,
     "precision": 0.15,
@@ -74,9 +74,9 @@
       "scope": "2 perfiles declarantes de apuestas"
     },
     "apuestas_cand": {
-      "n_domains": 127,
-      "mean_consensus_index": 0.9961,
-      "unanimous_block_ci_1": 126,
+      "n_domains": 126,
+      "mean_consensus_index": 0.996,
+      "unanimous_block_ci_1": 125,
       "majority_block_ci_ge_05": 1,
       "minority_block_ci_gt_0": 0,
       "shared_omission_ci_0": 0,
@@ -86,20 +86,6 @@
       "partial_disagreement_pct": 0.8,
       "profiles_count": 2,
       "scope": "2 perfiles declarantes de apuestas"
-    },
-    "armas_verif_declarante": {
-      "n_domains": 13,
-      "mean_consensus_index": 1.0,
-      "unanimous_block_ci_1": 13,
-      "majority_block_ci_ge_05": 0,
-      "minority_block_ci_gt_0": 0,
-      "shared_omission_ci_0": 0,
-      "unanimous_pct": 100.0,
-      "shared_omission_pct": 0.0,
-      "partial_disagreement_count": 0,
-      "partial_disagreement_pct": 0.0,
-      "profiles_count": 1,
-      "scope": "1 perfil declarante de armas (DNS4EU)"
     },
     "armas_verif_todos8": {
       "n_domains": 13,

@@ -178,7 +178,6 @@ def compute_consensus_from_raw(bench: dict) -> dict:
         ("adultos_cand", PARENTAL_PROFILES, "8 perfiles parentales declarantes"),
         ("apuestas_subtel", ["dns4eu_child", "mullvad_family"], "2 perfiles declarantes de apuestas"),
         ("apuestas_cand", ["dns4eu_child", "mullvad_family"], "2 perfiles declarantes de apuestas"),
-        ("armas_verif_declarante", ["dns4eu_child"], "1 perfil declarante de armas (DNS4EU)"),
         ("armas_verif_todos8", PARENTAL_PROFILES, "Todos los 8 perfiles parentales"),
     ]
 
@@ -195,7 +194,7 @@ def compute_consensus_from_raw(bench: dict) -> dict:
                     vals.append(1)
                 elif st == "resolucion_observada":
                     vals.append(0)
-            if vals:
+            if len(vals) == len(profs):
                 decisions[d] = vals
         summ = consensus_index_summary(decisions)
         summ["profiles_count"] = len(profs)
