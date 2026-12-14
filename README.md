@@ -2,6 +2,12 @@
 
 Práctica I de **Matías Vigneau Andrades**, Universidad Diego Portales. Profesor guía: Nicolás Boettcher.
 
+**Práctica finalizada · Diciembre de 2026**
+
+[Comparar los resultados en el portafolio](https://vigneauuu.github.io/portafolio/#proyecto-dns) · [Leer el informe final en PDF](https://vigneauuu.github.io/portafolio/assets/practica-i-matias-vigneau.pdf) · [Consultar la tabla 15](https://vigneauuu.github.io/portafolio/assets/practica-i-matias-vigneau.pdf#page=28)
+
+El Índice Compuesto de Confiabilidad Parental combina cinco factores en una escala de 0 a 100. Entre los perfiles DNS, **DNS4EU Infantil** obtuvo el mayor puntaje global (**97,8**). Al considerar solo contenido adulto, **AdGuard Familiar** quedó primero (**98,9**). Las VPN se compararon por separado, sobre una muestra de 15 dominios comunes.
+
 El proyecto evalúa comparativamente respuestas de servicios de *Protective DNS* (PDNS), VPN y proxies para control parental ante un corpus documentado. El inventario de phishing se conserva como antecedente separado, sin incorporarlo al estudio parental principal. Distingue señales de bloqueo, resolución observada, anomalías y errores de red. El acuerdo entre perfiles se informa por separado de la eficacia respecto de la política de filtrado declarada por cada proveedor.
 
 ## Resumen del estudio y resultados
