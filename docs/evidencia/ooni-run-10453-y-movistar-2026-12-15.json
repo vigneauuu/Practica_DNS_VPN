@@ -1,19 +1,47 @@
 {
   "evidence_id": "ooni-run-10453-y-movistar-2026-12-15",
-  "cutoff_utc": "2026-12-15T22:26:35Z",
-  "cutoff_local_clt": "2026-12-15 19:26:35 CLT",
-  "scope_note": "Respaldo complementario de la campaña OONI Run 10453 y verificaciones externas en red móvil Movistar LTE/4G. Separado estrictamente de la muestra histórica de 194 registros de OONI Explorer (septiembre-noviembre de 2026) y fuera del cálculo del índice compuesto I_conf.",
+  "cutoff_utc": "2026-12-16T01:14:02Z",
+  "cutoff_local_clt": "2026-12-15 22:14:02 CLT",
+  "scope_note": "Respaldo complementario de la campaña OONI Run 10453 y verificaciones externas independientes en un dispositivo móvil con línea Movistar Chile. Separado estrictamente de la muestra histórica de 194 registros de OONI Explorer (septiembre-noviembre de 2026) y fuera del cálculo del índice compuesto I_conf.",
   "ooni_run_10453": {
     "campaign_url": "https://run.ooni.org/v2/10453",
-    "api_query_cutoff": "https://api.ooni.io/api/v1/measurements?ooni_run_link_id=10453&since=2026-12-10&until=2026-12-15T22:26:35Z&limit=1000",
+    "api_query_cutoff": "https://api.ooni.io/api/v1/measurements?ooni_run_link_id=10453&since=2026-12-10&until=2026-12-16T01:14:02Z&limit=1000",
     "target_urls_count": 42,
-    "total_measurements": 391,
-    "total_dns_anomalies": 307,
+    "total_measurements": 484,
+    "total_dns_anomalies": 400,
     "total_ok_without_anomaly": 84,
     "total_confirmed_blocks": 0,
     "total_failures": 0,
     "counting_rule": "Conteo por identificador único de medición (measurement_uid), incluyendo repeticiones por URL; excluye las 194 observaciones históricas de septiembre-noviembre de 2026 y la verificación local con Wireshark del 10 de diciembre ejecutada con --no-collector.",
+    "dns_transport_audit": {
+      "raw_measurements_audited": 484,
+      "android_measurements_audited": 265,
+      "queries_engine_recorded": "system",
+      "queries_resolver_address_recorded": "",
+      "dot_effective_use_verifiable_from_ooni_json": false,
+      "note": "Todas las consultas DNS registradas en los 484 JSON brutos (incluidas las 265 mediciones en Android) usan engine='system' y resolver_address=''. Aunque Android soporta DNS privado sobre TLS (DoT), los registros de OONI no indican qué transporte DNS se empleó efectivamente ni permiten establecer una relación causal con las anomalías android_dns_cache_no_data de AS6535."
+    },
     "networks": [
+      {
+        "probe_asn": "AS7418",
+        "operator": "Telefónica Chile S.A. (Movistar)",
+        "measurements": 177,
+        "unique_urls_covered": 42,
+        "dns_anomalies": 177,
+        "ok_without_anomaly": 0,
+        "confirmed_blocks_ooni_api": 0,
+        "failures_ooni_api": 0,
+        "platforms": {
+          "windows": 135,
+          "android": 42
+        },
+        "resolver_asns_observed": {
+          "AS7418": 177
+        },
+        "first_utc": "2026-12-12T15:31:53.000000Z",
+        "last_utc": "2026-12-16T01:14:01.000000Z",
+        "observed_signal": "IP común 20.127.234.48 en 177/177 mediciones para las 42 URL distintas (compatible con redirección DNS)"
+      },
       {
         "probe_asn": "AS6535",
         "operator": "Telmex Servicios Empresariales S.A.",
@@ -23,28 +51,15 @@
         "ok_without_anomaly": 0,
         "confirmed_blocks_ooni_api": 0,
         "failures_ooni_api": 0,
+        "platforms": {
+          "android": 139
+        },
         "resolver_asns_observed": {
           "AS6535": 139
         },
         "first_utc": "2026-12-15T14:57:50.000000Z",
         "last_utc": "2026-12-15T21:22:19.000000Z",
-        "observed_signal": "android_dns_cache_no_data en 139/139 mediciones (sin IP devuelta; insuficiente por sí sola para confirmar redirección DNS)"
-      },
-      {
-        "probe_asn": "AS7418",
-        "operator": "Telefónica Chile S.A. (Movistar)",
-        "measurements": 84,
-        "unique_urls_covered": 42,
-        "dns_anomalies": 84,
-        "ok_without_anomaly": 0,
-        "confirmed_blocks_ooni_api": 0,
-        "failures_ooni_api": 0,
-        "resolver_asns_observed": {
-          "AS7418": 84
-        },
-        "first_utc": "2026-12-12T15:31:53.000000Z",
-        "last_utc": "2026-12-15T22:14:55.000000Z",
-        "observed_signal": "IP común 20.127.234.48 en 84/84 mediciones para las 42 URL distintas (compatible con redirección DNS)"
+        "observed_signal": "android_dns_cache_no_data en 139/139 mediciones (sin IP devuelta; engine='system' sin registro de transporte DNS efectivo; insuficiente por sí sola para confirmar redirección DNS ni atribuir relación causal a DoT)"
       },
       {
         "probe_asn": "AS27651",
@@ -55,6 +70,10 @@
         "ok_without_anomaly": 0,
         "confirmed_blocks_ooni_api": 0,
         "failures_ooni_api": 0,
+        "platforms": {
+          "windows": 42,
+          "android": 42
+        },
         "resolver_asns_observed": {
           "AS15169": 42,
           "AS27651": 42
@@ -72,6 +91,9 @@
         "ok_without_anomaly": 42,
         "confirmed_blocks_ooni_api": 0,
         "failures_ooni_api": 0,
+        "platforms": {
+          "android": 42
+        },
         "resolver_asns_observed": {
           "AS36692": 42
         },
@@ -88,6 +110,9 @@
         "ok_without_anomaly": 42,
         "confirmed_blocks_ooni_api": 0,
         "failures_ooni_api": 0,
+        "platforms": {
+          "linux": 42
+        },
         "resolver_asns_observed": {
           "AS265675": 42
         },
@@ -398,7 +423,7 @@
   },
   "complementary_external_movistar_lte_4g": {
     "date": "2026-12-15",
-    "provenance": "Verificación técnica externa complementaria en red móvil LTE/4G de Movistar Chile (no ejecutada desde el enlace residencial AS265675 del estudio). Los archivos originales sin redactar se conservan localmente fuera del repositorio público.",
+    "provenance": "Dos verificaciones técnicas externas independientes en un dispositivo móvil con línea Movistar Chile (no ejecutadas desde el enlace residencial AS265675 del estudio): (1) diagnóstico de interfaces con dumpsys y consultas dig en consola, sin confirmar por qué interfaz (Wi-Fi o LTE) cursaron las consultas; y (2) observación separada de navegación en 4G+ con ERR_CONNECTION_ABORTED. Los archivos originales sin redactar se conservan localmente fuera del repositorio público.",
     "captures": [
       {
         "file": "docs/evidencia/capturas/movistar_lte_dumpsys_dns_2026_12_15.png",
@@ -406,23 +431,23 @@
         "sha256": "98de8fc0ac0e51705bee3aa8b9065d69092317ab6c3935745edc3794cd0ddfee",
         "demonstrates": "Salida de 'adb shell dumpsys connectivity | grep -E \"Active default network|DnsAddresses\"' en Android, identificando la interfaz celular LTE (ccmni0, APN wap.tmovil.cl, creada el 2026-12-15T18:56:40.221Z) con los resolutores DNS del operador 201.220.245.129 y 201.220.245.130, y registrando simultáneamente que la red predeterminada activa en ese instante era Wi-Fi (network 2199).",
         "redactions_applied": "Se recortó la barra de estado y las líneas iniciales de emparejamiento/conexión ADB (código de emparejamiento, GUID y puertos locales), y se ocultaron mediante barras opacas los handles de red, direcciones IP privadas celulares/IMS, identificadores de suscripción/serie y las direcciones IPv6 link-local (EUI-64) e IPv4 locales de la interfaz Wi-Fi. Metadatos de imagen eliminados.",
-        "limitations": "Al momento de listar las interfaces de conectividad, Wi-Fi figuraba como red predeterminada activa (network 2199), por lo que esta salida identifica únicamente los servidores DNS asignados a la interfaz móvil LTE y no certifica por sí sola qué interfaz cursó otras aplicaciones."
+        "limitations": "Al momento de listar las interfaces de conectividad, Wi-Fi figuraba como red predeterminada activa (network 2199), por lo que esta salida identifica únicamente los servidores DNS asignados a la interfaz móvil LTE y no certifica qué interfaz cursó las consultas de consola ni el tráfico de otras aplicaciones."
       },
       {
         "file": "docs/evidencia/capturas/movistar_lte_dig_resolucion_2026_12_15.png",
         "size_bytes": 31652,
         "sha256": "eeb839464650e0a967817b95b657cc14f3d9712b0e9e1afdc04545afbaf93781",
-        "demonstrates": "Consultas dig directas desde consola en el dispositivo móvil: contra el resolutor DNS de Movistar LTE (201.220.245.130), tanto bc.game como 1wins.cl devolvieron 20.127.234.48 (la misma dirección IP común registrada en AS7418 en OONI Explorer y OONI Run 10453); contra 8.8.8.8, 1wins.cl resolvió a las direcciones ordinarias 104.21.94.254 y 172.67.142.114.",
+        "demonstrates": "Consultas dig directas desde consola en el dispositivo móvil: contra el servidor DNS asignado a la interfaz LTE de Movistar (201.220.245.130), tanto bc.game como 1wins.cl devolvieron 20.127.234.48 (la misma dirección IP común registrada en AS7418 en OONI Explorer y OONI Run 10453); contra 8.8.8.8, 1wins.cl resolvió a las direcciones ordinarias 104.21.94.254 y 172.67.142.114.",
         "redactions_applied": "Recorte exclusivo de la consola terminal con las tres consultas dig y sus salidas; se eliminó por completo el contexto de mensajería y todos los metadatos de imagen.",
-        "limitations": "Se ejecutó con la opción +short sobre registros A en una ventana puntual, sin conservar cabeceras EDNS/TTL ni captura de paquetes asociada."
+        "limitations": "Se ejecutó con la opción +short sobre registros A en una ventana puntual, sin cabeceras EDNS, TTL ni captura de paquetes asociada. Dado que dumpsys mostraba Wi-Fi como red predeterminada activa en el dispositivo, esta captura no permite afirmar que las consultas dig salieron por la interfaz LTE/4G, y se conserva como observación independiente del intento de navegación."
       },
       {
         "file": "docs/evidencia/capturas/movistar_4g_navegador_1wins_err_2026_12_15.png",
         "size_bytes": 69604,
         "sha256": "9ad637b14b224ae7407921e6880b4d476fdf3a5033966a6e0df4217aa8d9d884",
-        "demonstrates": "Intento de acceso web a https://1wins.cl/ desde el navegador del teléfono bajo conectividad móvil 4G+, finalizado con el error ERR_CONNECTION_ABORTED.",
+        "demonstrates": "Observación independiente de intento de acceso web a https://1wins.cl/ desde el navegador del teléfono bajo conectividad móvil 4G+, finalizado con el error ERR_CONNECTION_ABORTED.",
         "redactions_applied": "Se eliminó el icono de notificación de aplicación de mensajería en la barra superior izquierda y todos los metadatos de imagen.",
-        "limitations": "Un error ERR_CONNECTION_ABORTED en el navegador móvil sin captura de paquetes ni registro del resolutor efectivo del navegador no permite verificar qué DNS utilizó la petición ni atribuir una causa técnica específica a la interrupción."
+        "limitations": "Observación independiente de las consultas dig previas: sin captura de paquetes ni verificación del resolutor efectivo empleado por el navegador, este error no puede vincularse con la resolución previa mediante 8.8.8.8 ni atribuirse a una causa técnica específica."
       }
     ]
   }
